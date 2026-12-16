@@ -34,6 +34,7 @@ on the fast paths.
 | `FPGA_PINOUT.md` | Signal ↔ FMC pin ↔ AXKU3 ball table, spare-header pinout |
 | `fpga/axku3_fmc_io.xdc` | Vivado constraints for the AXKU3 |
 | `tools/` | Generators. `design.py` is the single source of truth for parts and nets |
+| `jlcpcb/` | JLCPCB order package: Gerber/drill zip, BOM, CPL and order notes (`tools/jlc_export.py`) |
 
 Regenerate after editing `tools/design.py`:
 
