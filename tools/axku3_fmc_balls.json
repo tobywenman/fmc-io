@@ -1,0 +1,290 @@
+{
+ "CLK0_N": {
+  "ball": "W24",
+  "bank": "B65_L12_N"
+ },
+ "CLK0_P": {
+  "ball": "V24",
+  "bank": "B65_L12_P"
+ },
+ "CLK1_N": {
+  "ball": "AC21",
+  "bank": "B64_L12_N"
+ },
+ "CLK1_P": {
+  "ball": "AB21",
+  "bank": "B64_L12_P"
+ },
+ "LA00_N": {
+  "ball": "U25",
+  "bank": "B65_L14_N"
+ },
+ "LA00_P": {
+  "ball": "T25",
+  "bank": "B65_L14_P"
+ },
+ "LA01_N": {
+  "ball": "U24",
+  "bank": "B65_L13_N"
+ },
+ "LA01_P": {
+  "ball": "T24",
+  "bank": "B65_L13_P"
+ },
+ "LA02_N": {
+  "ball": "P26",
+  "bank": "B65_L17_N"
+ },
+ "LA02_P": {
+  "ball": "P25",
+  "bank": "B65_L17_P"
+ },
+ "LA03_N": {
+  "ball": "T23",
+  "bank": "B65_L5_N"
+ },
+ "LA03_P": {
+  "ball": "T22",
+  "bank": "B65_L5_P"
+ },
+ "LA04_N": {
+  "ball": "V26",
+  "bank": "B65_L16_N"
+ },
+ "LA04_P": {
+  "ball": "U26",
+  "bank": "B65_L16_P"
+ },
+ "LA05_N": {
+  "ball": "AA18",
+  "bank": "B64_L24_N"
+ },
+ "LA05_P": {
+  "ball": "Y18",
+  "bank": "B64_L24_P"
+ },
+ "LA06_N": {
+  "ball": "W26",
+  "bank": "B65_L10_N"
+ },
+ "LA06_P": {
+  "ball": "W25",
+  "bank": "B65_L10_P"
+ },
+ "LA07_N": {
+  "ball": "AA25",
+  "bank": "B65_L9_N"
+ },
+ "LA07_P": {
+  "ball": "AA24",
+  "bank": "B65_L9_P"
+ },
+ "LA08_N": {
+  "ball": "W23",
+  "bank": "B65_L11_N"
+ },
+ "LA08_P": {
+  "ball": "V23",
+  "bank": "B65_L11_P"
+ },
+ "LA09_N": {
+  "ball": "Y26",
+  "bank": "B65_L8_N"
+ },
+ "LA09_P": {
+  "ball": "Y25",
+  "bank": "B65_L8_P"
+ },
+ "LA10_N": {
+  "ball": "P24",
+  "bank": "B65_L15_N"
+ },
+ "LA10_P": {
+  "ball": "N24",
+  "bank": "B65_L15_P"
+ },
+ "LA11_N": {
+  "ball": "AB22",
+  "bank": "B64_L10_N"
+ },
+ "LA11_P": {
+  "ball": "AA22",
+  "bank": "B64_L10_P"
+ },
+ "LA12_N": {
+  "ball": "Y23",
+  "bank": "B65_L7_N"
+ },
+ "LA12_P": {
+  "ball": "Y22",
+  "bank": "B65_L7_P"
+ },
+ "LA13_N": {
+  "ball": "AC23",
+  "bank": "B64_L9_N"
+ },
+ "LA13_P": {
+  "ball": "AC22",
+  "bank": "B64_L9_P"
+ },
+ "LA14_N": {
+  "ball": "AF22",
+  "bank": "B64_L7_N"
+ },
+ "LA14_P": {
+  "ball": "AE22",
+  "bank": "B64_L7_P"
+ },
+ "LA15_N": {
+  "ball": "AE21",
+  "bank": "B64_L11_N"
+ },
+ "LA15_P": {
+  "ball": "AD21",
+  "bank": "B64_L11_P"
+ },
+ "LA16_N": {
+  "ball": "AE23",
+  "bank": "B64_L8_N"
+ },
+ "LA16_P": {
+  "ball": "AD23",
+  "bank": "B64_L8_P"
+ },
+ "LA17_N": {
+  "ball": "AD19",
+  "bank": "B64_L14_N"
+ },
+ "LA17_P": {
+  "ball": "AC19",
+  "bank": "B64_L14_P"
+ },
+ "LA18_N": {
+  "ball": "AE20",
+  "bank": "B64_L13_N"
+ },
+ "LA18_P": {
+  "ball": "AD20",
+  "bank": "B64_L13_P"
+ },
+ "LA19_N": {
+  "ball": "AE16",
+  "bank": "B64_L18_N"
+ },
+ "LA19_P": {
+  "ball": "AD16",
+  "bank": "B64_L18_P"
+ },
+ "LA20_N": {
+  "ball": "AD18",
+  "bank": "B64_L16_N"
+ },
+ "LA20_P": {
+  "ball": "AC18",
+  "bank": "B64_L16_P"
+ },
+ "LA21_N": {
+  "ball": "AB19",
+  "bank": "B64_L20_N"
+ },
+ "LA21_P": {
+  "ball": "AA19",
+  "bank": "B64_L20_P"
+ },
+ "LA22_N": {
+  "ball": "AB20",
+  "bank": "B64_L21_N"
+ },
+ "LA22_P": {
+  "ball": "AA20",
+  "bank": "B64_L21_P"
+ },
+ "LA23_N": {
+  "ball": "AA17",
+  "bank": "B64_L23_N"
+ },
+ "LA23_P": {
+  "ball": "Y17",
+  "bank": "B64_L23_P"
+ },
+ "LA24_N": {
+  "ball": "AF19",
+  "bank": "B64_L15_N"
+ },
+ "LA24_P": {
+  "ball": "AF18",
+  "bank": "B64_L15_P"
+ },
+ "LA25_N": {
+  "ball": "AC24",
+  "bank": "B64_L6_N"
+ },
+ "LA25_P": {
+  "ball": "AB24",
+  "bank": "B64_L6_P"
+ },
+ "LA26_N": {
+  "ball": "Y21",
+  "bank": "B64_L19_N"
+ },
+ "LA26_P": {
+  "ball": "Y20",
+  "bank": "B64_L19_P"
+ },
+ "LA27_N": {
+  "ball": "AC17",
+  "bank": "B64_L22_N"
+ },
+ "LA27_P": {
+  "ball": "AB17",
+  "bank": "B64_L22_P"
+ },
+ "LA28_N": {
+  "ball": "AF17",
+  "bank": "B64_L17_N"
+ },
+ "LA28_P": {
+  "ball": "AE17",
+  "bank": "B64_L17_P"
+ },
+ "LA29_N": {
+  "ball": "AE26",
+  "bank": "B64_L1_N"
+ },
+ "LA29_P": {
+  "ball": "AE25",
+  "bank": "B64_L1_P"
+ },
+ "LA30_N": {
+  "ball": "AD25",
+  "bank": "B64_L5_N"
+ },
+ "LA30_P": {
+  "ball": "AD24",
+  "bank": "B64_L5_P"
+ },
+ "LA31_N": {
+  "ball": "AB26",
+  "bank": "B64_L2_N"
+ },
+ "LA31_P": {
+  "ball": "AB25",
+  "bank": "B64_L2_P"
+ },
+ "LA32_N": {
+  "ball": "AD26",
+  "bank": "B64_L4_N"
+ },
+ "LA32_P": {
+  "ball": "AC26",
+  "bank": "B64_L4_P"
+ },
+ "LA33_N": {
+  "ball": "AF25",
+  "bank": "B64_L3_N"
+ },
+ "LA33_P": {
+  "ball": "AF24",
+  "bank": "B64_L3_P"
+ }
+}

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "fmc_io")(type "KiCad")(uri "${KIPRJMOD}/fmc_io.kicad_sym")(options "")(descr "FMC-IO project symbols"))
+)
