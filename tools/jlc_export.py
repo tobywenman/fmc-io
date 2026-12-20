@@ -6,7 +6,8 @@
   jlcpcb/fmc_io_cpl_jlc.csv   CPL: Designator, Mid X, Mid Y, Layer, Rotation
 
 Mounting holes, the solder jumper and DNP parts are left out of BOM and CPL.
-LCSC part numbers come from the LCSC column of fmc_io_bom.csv if present (else blank).
+LCSC part numbers come from tools/lcsc.csv (by value and footprint); lines marked "ask" there are
+proposed substitutes and stay blank until approved.
 """
 import csv, os, shutil, subprocess, sys, tempfile, zipfile
 import pcbnew
@@ -43,12 +44,13 @@ with tempfile.TemporaryDirectory() as tmp:
     print(zpath, sorted(zipfile.ZipFile(zpath).namelist()))
 
 # ---------------------------------------------------------------- BOM + CPL
-mpn, lcsc = {}, {}
+with open(os.path.join(HERE, "lcsc.csv")) as f:
+    LCSC = {(r["Value"], r["Footprint"]): r["LCSC"] for r in csv.DictReader(f) if r["Status"] == "ok"}
+mpn = {}
 with open(os.path.join(PRJ, "fmc_io_bom.csv")) as f:
     for row in csv.DictReader(f):
         for r in row["Refs"].split(","):
             mpn[r] = row.get("MPN", "")
-            lcsc[r] = row.get("LCSC", "")
 
 board = pcbnew.LoadBoard(PCB)
 parts = []
@@ -62,7 +64,7 @@ for fp in board.GetFootprints():
                       x=pcbnew.ToMM(pos.x), y=-pcbnew.ToMM(pos.y),   # KiCad Y grows down; CPL Y grows up
                       layer="Bottom" if fp.IsFlipped() else "Top",
                       rot=fp.GetOrientationDegrees() % 360,
-                      mpn=mpn.get(ref, ""), lcsc=lcsc.get(ref, "")))
+                      mpn=mpn.get(ref, ""), lcsc=LCSC.get((fp.GetValue(), str(fp.GetFPID().GetLibItemName())), "")))
 
 
 def refkey(r):

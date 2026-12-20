@@ -5,7 +5,7 @@
 	(uuid 0a8cbe2b-74b4-594e-aa98-8389904c3e89)
 	(paper "A4")
 	(title_block
-		(title "FMC-IO: HDMI + 2x USB host + audio mezzanine")
+		(title "FMC-IO: HDMI (video + audio) + 2x USB 2.0 mezzanine")
 		(date "2026-12-15")
 		(rev "A")
 		(company "for ALINX AXKU3 (VADJ = 1.8 V)")
@@ -129,10 +129,10 @@
 		(fields_autoplaced yes)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0.0))
-		(uuid ccbc5716-dd6b-5a8d-8ddd-be657d94bf52)
+		(uuid d68a45b4-6c62-541a-894e-5415bceb897e)
 		(property
 			"Sheetname"
-			"Audio"
+			"USB"
 			(at 20 74.3 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -141,7 +141,7 @@
 		)
 		(property
 			"Sheetfile"
-			"audio.kicad_sch"
+			"usb.kicad_sch"
 			(at 20 100.6 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -155,44 +155,8 @@
 			)
 		)
 	)
-	(sheet
-		(at 110 75)
-		(size 70 25)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid))
-		(fill (color 0 0 0 0.0))
-		(uuid d68a45b4-6c62-541a-894e-5415bceb897e)
-		(property
-			"Sheetname"
-			"USB"
-			(at 110 74.3 0)
-			(effects
-				(font (size 1.27 1.27))
-				(justify left bottom)
-			)
-		)
-		(property
-			"Sheetfile"
-			"usb.kicad_sch"
-			(at 110 100.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(justify left top)
-			)
-		)
-		(instances
-			(project
-				"fmc_io"
-				(path "/0a8cbe2b-74b4-594e-aa98-8389904c3e89" (page "6"))
-			)
-		)
-	)
 	(text
-		"Design notes\n- Mezzanine for any VITA 57.1 carrier with VADJ = 1.8 V (ALINX AXKU3 default; HP banks 64/65).\n- Uses the LPC subset only (LA00-LA33), which is all the AXKU3 routes; plugs into its HPC socket.\n- Front panel (61 mm edge): 3.5 mm headphone jack, HDMI type A, 2x stacked USB-A.\n- HDMI: TFP410 TMDS transmitter (DVI 1.0 signalling on an HDMI connector: video up to 165 MHz,\n  1080p60; no HDMI audio/InfoFrames). 24-bit single-edge, rising, differential IDCK, VREF=0.86 V.\n- USB: 2x MAX3421E host controllers on one SPI bus (separate SS/INT), LS/FS devices (keyboard/mouse/hub).\n- Audio: PCM5102A I2S DAC (3-wire, PLL from BCK) -> TPA6132A2 ground-centred headphone amp.\n- Power: 12P0V -> TPS62130 -> 5 V (USB VBUS 0.5 A/port, HDMI +5V); 3P3V for TFP410/MAX3421E/audio.\n- See FPGA_PINOUT.md for the LA pin <-> FPGA ball map for the AXKU3."
+		"Design notes\n- Mezzanine for any VITA 57.1 carrier with VADJ = 1.8 V (ALINX AXKU3 default; HP banks 64/65).\n- Uses the LPC subset only (LA00-LA33), which is all the AXKU3 routes; plugs into its HPC socket.\n- Front panel (61 mm edge): HDMI type A, 2x stacked USB-A.\n- HDMI: ADV7513 transmitter, 24-bit RGB up to 165 MHz (1080p60) with I2S audio. It needs register\n  setup over I2C (7-bit address 0x39) before it sends any picture.\n- USB: a USB3320C ULPI PHY (LS/FS/HS) per port; the host controller is in the FPGA.\n- Power: 12P0V -> TPS62130 -> 5 V (USB VBUS 0.5 A/port, HDMI +5V); 3P3V for the USB PHYs and the ADV7513 (1.8 V LDO).\n- See FPGA_PINOUT.md for the LA pin <-> FPGA ball map for the AXKU3."
 		(exclude_from_sim no)
 		(at 20 125 0)
 		(effects

@@ -265,7 +265,7 @@ def rip_gnd_tracks(board, grp, r):
     gnd = board.FindNet("GND")
     victims = []
     for t in board.GetTracks():
-        if t.GetClass() != "PCB_TRACK" or t.GetNetCode() != gnd.GetNetCode(): continue
+        if t.IsLocked() or t.GetClass() != "PCB_TRACK" or t.GetNetCode() != gnd.GetNetCode(): continue
         sh = t.GetEffectiveShape(t.GetLayer())
         for g in grp:
             if g.GetClass() == "ZONE": continue
@@ -275,7 +275,7 @@ def rip_gnd_tracks(board, grp, r):
     return len(victims)
 
 
-PROTECTED = ("TMDS", "USB0_D", "USB1_D", "HDMI_D", "HDMI_CLK", "GND")
+PROTECTED = ("TMDS", "USB0_D", "USB1_D", "USB0_CLK", "USB1_CLK", "HDMI_D", "HDMI_CLK", "GND")
 
 
 def rip_blockers(board, grp, own, r):
@@ -283,7 +283,7 @@ def rip_blockers(board, grp, own, r):
     victims, names = [], set()
     for t in board.GetTracks():
         nm = t.GetNetname()
-        if nm == own or any(k in nm for k in PROTECTED): continue
+        if t.IsLocked() or nm == own or any(k in nm for k in PROTECTED): continue
         for g in grp:
             if g.GetClass() == "ZONE": continue
             if any(g.IsOnLayer(L) and t.IsOnLayer(L) and
@@ -303,10 +303,10 @@ def plane_connected(grp):
            any(g.GetClass() == "PCB_VIA" for g in grp)
 
 
-THIN = {"/HDMI/TFP_TVDD": 0.15, "/HDMI/TFP_PVDD": 0.15, "/Audio/AUD_3V3": 0.2}   # low-current supplies wedged between TMDS pins
+THIN = {"/HDMI/ADV_AVDD": 0.15, "/HDMI/ADV_PVDD": 0.15, "/HDMI/ADV_DVDD": 0.15}   # low-current supplies at 0.5 mm pitch pins
 
 
-SMALL_VIA = {"/HDMI/TFP_TVDD": (0.45, 0.2)}   # pin 23 exits between two TMDS vias 1.5 mm apart
+SMALL_VIA = {"/HDMI/ADV_AVDD": (0.45, 0.2)}
 
 
 def main():
@@ -316,7 +316,10 @@ def main():
     refill(board)
     print("unconnected before:", board.GetConnectivity().GetUnconnectedCount(True))
     extra = [n for n in os.environ.get("FINISH_EXTRA", "").split(",") if n]
-    for name in ["/Power/+5V_BUCK", "/HDMI/TFP_PVDD", "/HDMI/TFP_TVDD", "/Audio/AUD_3V3"] + extra + ["GND"]:
+    nets = sorted({p.GetNetname() for p in all_pads(board)} - {"", "GND"} - set(extra))
+    still_open = [n for n in nets if len(clusters(board, board.FindNet(n))) > 1]
+    print("open nets:", ", ".join(still_open + extra) or "none (but GND)")
+    for name in still_open + extra + ["GND"]:
         net = board.FindNet(name)
         pads0 = [p for p in all_pads(board) if p.GetNetname() == name]
         is_power = bool(pads0) and ToMM(pads0[0].GetOwnClearance(pcbnew.F_Cu)) >= 0.199
@@ -430,7 +433,7 @@ def cleanup(path=PCB):
              for fp in board.GetFootprints() for p in fp.Pads() if p.GetDrillSize().x > 0]
     dead = []
     for v in board.GetTracks():
-        if v.GetClass() != "PCB_VIA": continue
+        if v.GetClass() != "PCB_VIA" or v.IsLocked(): continue
         r = v.GetDrillValue() / 2
         for (q, rq) in holes:
             if (v.GetPosition() - q).EuclideanNorm() < r + rq + FromMM(0.25):

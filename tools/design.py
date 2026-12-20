@@ -1,6 +1,6 @@
 """
-FMC-IO mezzanine: HDMI (DVI-compatible TMDS via TFP410), 2x USB host (MAX3421E),
-stereo audio out (PCM5102A + TPA6132A2), for an FMC LPC/HPC carrier with VADJ = 1.8 V
+FMC-IO mezzanine: HDMI with audio (ADV7513) and 2x USB 2.0 port (USB3320 ULPI PHYs, host
+controller in the FPGA), for an FMC LPC/HPC carrier with VADJ = 1.8 V
 (written for the ALINX AXKU3, whose LA bank is 1.8 V HP I/O).
 
 This file is the single source of truth for the design.  gen_sch.py turns it into
@@ -18,8 +18,8 @@ POWER_NETS = {"GND", "+12V", "+3V3", "+3V3_AUX", "VADJ", "+5V"}
 
 # FPGA-facing signal -> FMC LA pin.  All LA pins are LVCMOS18 (VADJ = 1.8 V).
 FMC_MAP = {
-    # ---- HDMI / TFP410 (24-bit single edge, differential IDCK)
-    "HDMI_CLK_P": "LA00_P_CC", "HDMI_CLK_N": "LA00_N_CC",
+    # ---- HDMI / ADV7513 (24-bit RGB 4:4:4, single-ended pixel clock)
+    "HDMI_CLK": "LA00_P_CC",
     "HDMI_D0": "LA02_P", "HDMI_D1": "LA02_N", "HDMI_D2": "LA03_P", "HDMI_D3": "LA03_N",
     "HDMI_D4": "LA04_P", "HDMI_D5": "LA04_N", "HDMI_D6": "LA07_P", "HDMI_D7": "LA07_N",
     "HDMI_D8": "LA08_P", "HDMI_D9": "LA08_N", "HDMI_D10": "LA11_P", "HDMI_D11": "LA11_N",
@@ -27,16 +27,19 @@ FMC_MAP = {
     "HDMI_D16": "LA16_P", "HDMI_D17": "LA16_N", "HDMI_D18": "LA19_P", "HDMI_D19": "LA19_N",
     "HDMI_D20": "LA20_P", "HDMI_D21": "LA20_N", "HDMI_D22": "LA21_P", "HDMI_D23": "LA21_N",
     "HDMI_DE": "LA22_P", "HDMI_HSYNC": "LA22_N", "HDMI_VSYNC": "LA24_P",
-    "HDMI_PD_N": "LA24_N", "HDMI_HPD": "LA25_P", "HDMI_SCL": "LA25_N", "HDMI_SDA": "LA28_P",
-    # ---- Audio (I2S, 3-wire; DAC PLL runs from BCK)
-    "I2S_BCK": "LA28_N", "I2S_LRCK": "LA29_P", "I2S_DIN": "LA29_N", "AUDIO_EN": "LA30_P",
-    # ---- USB host controllers (shared SPI)
-    "USB_SCLK": "LA01_P_CC", "USB_MOSI": "LA01_N_CC", "USB_MISO": "LA05_P", "USB_RES_N": "LA05_N",
-    "USB_SS0_N": "LA06_P", "USB_INT0": "LA06_N", "USB_SS1_N": "LA09_P", "USB_INT1": "LA09_N",
+    "HDMI_INT_N": "LA25_P", "HDMI_SCL": "LA25_N", "HDMI_SDA": "LA28_P",
+    # ---- HDMI audio (I2S to the ADV7513)
+    "I2S_BCK": "LA28_N", "I2S_LRCK": "LA29_P", "I2S_DIN": "LA29_N",
+    # ---- USB: one ULPI bus per port, all in bank 64.  CLK (60 MHz from the PHY) on a clock-capable pin.
+    "USB0_CLK": "LA18_P_CC", "USB0_DIR": "LA27_P", "USB0_NXT": "LA27_N", "USB0_STP": "LA26_P",
+    "USB0_D0": "LA30_P", "USB0_D1": "LA30_N", "USB0_D2": "LA31_P", "USB0_D3": "LA31_N",
+    "USB0_D4": "LA32_P", "USB0_D5": "LA32_N", "USB0_D6": "LA33_P", "USB0_D7": "LA33_N",
+    "USB1_CLK": "LA17_P_CC", "USB1_DIR": "LA18_N_CC", "USB1_NXT": "LA26_N", "USB1_STP": "LA17_N_CC",
+    "USB1_D0": "LA05_P", "USB1_D1": "LA05_N", "USB1_D2": "LA13_P", "USB1_D3": "LA13_N",
+    "USB1_D4": "LA14_P", "USB1_D5": "LA14_N", "USB1_D6": "LA23_P", "USB1_D7": "LA23_N",
+    "USB_RES_N": "LA10_N", "USB0_FLT_N": "LA09_P", "USB1_FLT_N": "LA09_N",
 }
-SPARE_LA = ["LA10_P", "LA10_N", "LA13_P", "LA13_N", "LA14_P", "LA14_N", "LA17_P_CC", "LA17_N_CC",
-            "LA18_P_CC", "LA18_N_CC", "LA23_P", "LA23_N", "LA26_P", "LA26_N", "LA27_P", "LA27_N",
-            "LA30_N", "LA31_P", "LA31_N", "LA32_P", "LA32_N", "LA33_P", "LA33_N"]
+SPARE_LA = ["LA01_P_CC", "LA01_N_CC", "LA06_P", "LA06_N", "LA10_P", "LA24_N", "LA00_N_CC"]
 for la in SPARE_LA:
     FMC_MAP["SPARE_" + la.replace("_CC", "")] = la
 
@@ -48,6 +51,9 @@ FP = dict(
     C1206="Capacitor_SMD:C_1206_3216Metric",
     C1210="Capacitor_SMD:C_1210_3225Metric",
     FB="Inductor_SMD:L_0805_2012Metric",
+    L10="Inductor_SMD:L_1008_2520Metric",
+    R0402="Resistor_SMD:R_0402_1005Metric",      # right beside the IC pins they serve
+    C0402="Capacitor_SMD:C_0402_1005Metric",
     LED="LED_SMD:LED_0603_1608Metric",
 )
 
@@ -86,10 +92,25 @@ def FBEAD(a, b, sheet, pos):
              fields={"MPN": "BLM21PG601SN1D"})
 
 
+def L10(a, b, sheet, pos):
+    """10 uH supply filter (ADV7513 hardware guide, fig. 21); TDK MLP2520S100MT0S1, 0.364 ohm max"""
+    return P("L", "Device:L", "10uH", FP["L10"], {"1": a, "2": b}, sheet, pos, 90,
+             fields={"MPN": "MLP2520S100MT0S1"})
+
+
+def small(kind, value, a, b, sheet, pos):
+    """0402 part placed at its pin by gen_pcb.py"""
+    q = {"R4": R, "C4": C}[kind](value, a, b, sheet, pos)
+    q.fp = FP[{"R4": "R0402", "C4": "C0402"}[kind]]
+    return q
+
+
 def column(items, sheet, x, y, dy=7.62):
     """items: list of (kind, value, net_left, net_right).  Places horizontal 2-pin parts in a column."""
     for i, (kind, value, a, b) in enumerate(items):
-        {"R": R, "C": C, "FB": lambda v, a, b, s, p: FBEAD(a, b, s, p)}[kind](value, a, b, sheet, (x, y + i * dy))
+        {"R": R, "C": C, "FB": lambda v, a, b, s, p: FBEAD(a, b, s, p),
+         "L10": lambda v, a, b, s, p: L10(a, b, s, p),
+         "R4": lambda *q: small("R4", *q), "C4": lambda *q: small("C4", *q)}[kind](value, a, b, sheet, (x, y + i * dy))
 
 
 # ================================================================= FMC sheet
@@ -144,8 +165,8 @@ def fmc_sheet():
     sig = sp + ["VADJ", "GND", "GND"]
     for i, n in enumerate(sig):
         nets[str(i + 1)] = n
-    P("J", "Connector_Generic:Conn_02x13_Odd_Even", "SPARE_IO_1V8",
-      "Connector_PinHeader_2.54mm:PinHeader_2x13_P2.54mm_Vertical", nets, S, (330, 200))
+    P("J", "Connector_Generic:Conn_02x05_Odd_Even", "SPARE_IO_1V8",
+      "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical", nets, S, (330, 200))
 
     # mounting holes, plated, to GND
     for i in range(4):
@@ -163,7 +184,7 @@ def power_sheet():
        "9": "BUCK_SS", "6": "GND", "15": "GND", "16": "GND", "17": "GND"},
       S, (80, 80), fields={"MPN": "TPS62130RGTR"})
     P("L", "Device:L", "2.2uH 4A", "Inductor_SMD:L_Vishay_IHLP-1616", {"1": "BUCK_SW", "2": "+5V_BUCK"},
-      S, (150, 60), rot=90, fields={"MPN": "IHLP1616BZER2R2M11"})
+      S, (150, 60), rot=90, fields={"MPN": "0412CDMCCDS-2R2MC"})
     column([("C", "10uF 25V", "+12V", "GND"),
             ("C", "10uF 25V", "+12V", "GND"),
             ("C", "100nF", "+12V", "GND"),
@@ -188,43 +209,45 @@ def power_sheet():
 # ================================================================= HDMI sheet
 def hdmi_sheet():
     S = "hdmi"
-    nets = {"1": "TFP_DVDD", "12": "TFP_DVDD", "33": "TFP_DVDD", "18": "TFP_PVDD", "23": "TFP_TVDD",
-            "29": "TFP_TVDD", "16": "GND", "48": "GND", "64": "GND", "17": "GND", "20": "GND", "26": "GND",
-            "32": "GND", "65": "GND", "2": "HDMI_DE", "4": "HDMI_HSYNC", "5": "HDMI_VSYNC", "3": "TFP_VREF",
-            "6": "GND", "7": "GND", "8": "GND", "9": "TFP_EDGE", "10": "TFP_PD_N", "11": "TFP_MSEN",
-            "13": "TFP_ISEL", "14": "TFP_DSEL", "15": "TFP_BSEL", "19": "TFP_TFADJ", "34": "GND", "35": "GND",
-            "49": None, "56": "HDMI_CLK_N", "57": "HDMI_CLK_P",
-            "25": "TMDS_D0_P", "24": "TMDS_D0_N", "28": "TMDS_D1_P", "27": "TMDS_D1_N",
-            "31": "TMDS_D2_P", "30": "TMDS_D2_N", "22": "TMDS_CK_P", "21": "TMDS_CK_N"}
-    for i in range(12):
-        nets[str(47 - i)] = f"HDMI_D{12 + i}"          # DATA12..23 = pins 47..36
-    lo = [63, 62, 61, 60, 59, 58, 55, 54, 53, 52, 51, 50]  # DATA0..11
-    for i, pin in enumerate(lo):
+    # ADV7513 (ADI data sheet Rev. 0, table 3).  Its video/audio inputs take 1.8 V logic (VIH 1.35 V,
+    # VIL 0.7 V); DDC and HPD are 5 V tolerant, so the sink's signals need no level shifters.
+    nets = {"1": "ADV_DVDD", "11": "ADV_DVDD", "31": "ADV_DVDD", "51": "ADV_DVDD",
+            "15": "ADV_AVDD", "19": "ADV_AVDD", "25": "ADV_AVDD", "12": "ADV_PVDD", "13": "ADV_PVDD",
+            "29": "ADV_3V3", "65": "GND", "14": "ADV_REXT", "22": "ADV_PD",
+            "64": "HDMI_HSYNC", "2": "HDMI_VSYNC", "63": "HDMI_DE", "53": "HDMI_CLK",
+            "9": "I2S_BCK", "10": "I2S_LRCK", "5": "I2S_DIN",
+            # unused: S/PDIF, MCLK (not needed for I2S), I2S1-3, CEC and its clock
+            "3": "GND", "4": "GND", "6": "GND", "7": "GND", "8": "GND", "30": "GND", "32": "GND",
+            "35": "HDMI_SCL", "36": "HDMI_SDA", "28": "HDMI_INT_N",
+            "33": "DDC_SCL_5V", "34": "DDC_SDA_5V", "16": "HPD_5V_R",
+            "17": "TMDS_CK_N", "18": "TMDS_CK_P", "20": "TMDS_D0_N", "21": "TMDS_D0_P",
+            "23": "TMDS_D1_N", "24": "TMDS_D1_P", "26": "TMDS_D2_N", "27": "TMDS_D2_P"}
+    dpins = [62, 61, 60, 59, 58, 57, 56, 55, 54, 52, 50, 49] + list(range(48, 36, -1))   # D0..D23
+    for i, pin in enumerate(dpins):
         nets[str(pin)] = f"HDMI_D{i}"
-    P("U", "Video:TFP410PAP", "TFP410PAP", None, nets, S, (90, 110), fields={"MPN": "TFP410PAP"})
+    P("U", "fmc_io:ADV7513", "ADV7513BSWZ", None, nets, S, (90, 110), fields={"MPN": "ADV7513BSWZ"})
 
-    # supplies: ferrite + 22uF + 10nF per pin (TI SLDS145 7.3)
-    column([("FB", "", "+3V3", "TFP_DVDD"), ("C", "22uF", "TFP_DVDD", "GND"),
-            ("C", "10nF", "TFP_DVDD", "GND"), ("C", "10nF", "TFP_DVDD", "GND"), ("C", "10nF", "TFP_DVDD", "GND"),
-            ("FB", "", "+3V3", "TFP_PVDD"), ("C", "22uF", "TFP_PVDD", "GND"),
-            ("C", "10nF", "TFP_PVDD", "GND"), ("C", "10nF", "TFP_PVDD", "GND"), ("C", "10nF", "TFP_PVDD", "GND"),
-            ("FB", "", "+3V3", "TFP_TVDD"), ("C", "22uF", "TFP_TVDD", "GND"),
-            ("C", "10nF", "TFP_TVDD", "GND"), ("C", "10nF", "TFP_TVDD", "GND")], S, 30, 200)
-    for n in ["TFP_DVDD", "TFP_PVDD", "TFP_TVDD"]:
-        pass
-    # straps (ISEL=0 strap mode, BSEL=1 24-bit, EDGE=1 rising, DSEL=1 differential clock)
-    column([("R", "1.1k 1%", "VADJ", "TFP_VREF"), ("R", "1.0k 1%", "TFP_VREF", "GND"),
-            ("C", "100nF", "TFP_VREF", "GND"),
-            ("R", "10k", "TFP_DVDD", "TFP_EDGE"), ("R", "10k", "TFP_DVDD", "TFP_BSEL"),
-            ("R", "10k", "TFP_DVDD", "TFP_DSEL"), ("R", "10k", "TFP_ISEL", "GND"),
-            ("R", "4.7k", "TFP_DVDD", "TFP_MSEN"), ("R", "510R 1%", "TFP_TVDD", "TFP_TFADJ")], S, 110, 200)
+    # quiet 1.8 V for the transmitter (256 mW at 1080p = 142 mA), not the carrier's VADJ
+    P("U", "Regulator_Linear:TLV70018_SOT23-5", "TLV70018DDC", None,
+      {"1": "+3V3", "2": "GND", "3": "+3V3", "4": None, "5": "ADV_1V8"}, S, (200, 60),
+      fields={"MPN": "TLV70018DDCR"})
+    column([("C", "1uF", "+3V3", "GND"), ("C", "1uF", "ADV_1V8", "GND")], S, 200, 80)
 
-    # PD: 1.8 V FPGA -> 3.3 V LVTTL (TFP410 VIH = 0.7*DVDD)
-    # SC-70 (DCK) rather than SOT-23: the board has no room for the larger package beside the TMDS lanes
-    P("U", "Logic_LevelTranslator:SN74LVC1T45DCK", "SN74LVC1T45DCK", None,
-      {"1": "VADJ", "2": "GND", "3": "HDMI_PD_N", "4": "TFP_PD_N", "5": "VADJ", "6": "+3V3"}, S, (200, 60))
-    column([("R", "100k", "HDMI_PD_N", "GND"), ("C", "100nF", "VADJ", "GND"), ("C", "100nF", "+3V3", "GND")],
-           S, 200, 80)
+    # supplies, as in the hardware guide's figure 21: 10uH + 10uF per domain, 100nF at each pin
+    # (pins 12/13 share one).  gen_pcb.py places the 100nF in this order.
+    column([("L10", "", "ADV_1V8", "ADV_DVDD"), ("C", "10uF", "ADV_DVDD", "GND"),
+            ("C4", "100nF", "ADV_DVDD", "GND"), ("C4", "100nF", "ADV_DVDD", "GND"),      # pins 1, 11
+            ("C4", "100nF", "ADV_DVDD", "GND"), ("C4", "100nF", "ADV_DVDD", "GND"),      # pins 31, 51
+            ("L10", "", "ADV_1V8", "ADV_AVDD"), ("C", "10uF", "ADV_AVDD", "GND"),
+            ("C4", "100nF", "ADV_AVDD", "GND"), ("C4", "100nF", "ADV_AVDD", "GND"), ("C4", "100nF", "ADV_AVDD", "GND"),
+            ("L10", "", "ADV_1V8", "ADV_PVDD"), ("C", "10uF", "ADV_PVDD", "GND"),
+            ("C4", "100nF", "ADV_PVDD", "GND"),
+            ("L10", "", "+3V3", "ADV_3V3"), ("C", "10uF", "ADV_3V3", "GND"),
+            ("C4", "100nF", "ADV_3V3", "GND")], S, 30, 200)
+    # PD/AD low: I2C address 0x72 (7-bit 0x39); power-down is by register
+    column([("R4", "887R 1%", "ADV_REXT", "GND"), ("R", "2.2k", "ADV_PD", "GND"),
+            ("R", "2.2k", "VADJ", "HDMI_INT_N"), ("R", "2.2k", "VADJ", "HDMI_SCL"),
+            ("R", "2.2k", "VADJ", "HDMI_SDA")], S, 110, 200)
 
     # TMDS ESD.  NC pins 10/9/7/6 sit opposite IO pins 1/2/4/5 and are tied to the same
     # net so each TMDS line runs straight across the package (TI flow-through layout).
@@ -247,99 +270,60 @@ def hdmi_sheet():
       {"5": "+5V", "4": "+5V", "1": "HDMI_5V", "2": "GND", "3": None}, S, (290, 190))
     column([("C", "100nF", "+5V", "GND"), ("C", "10uF", "HDMI_5V", "GND")], S, 290, 215)
 
-    # DDC 5 V <-> 1.8 V
-    # TI PCA9306DCUR, VSSOP-8 2.3x2 mm (same pinout as the SO-8), small enough to sit beside the TMDS lanes
-    P("U", "Interface:PCA9306", "PCA9306DCUR", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-      {"1": "GND", "2": "VADJ", "3": "HDMI_SCL", "4": "HDMI_SDA", "5": "DDC_SDA_5V", "6": "DDC_SCL_5V",
-       "7": "PCA_VREF2", "8": "PCA_VREF2"}, S, (200, 190))
-    column([("R", "200k", "HDMI_5V", "PCA_VREF2"), ("C", "100nF", "PCA_VREF2", "GND"),
-            ("R", "2.2k", "VADJ", "HDMI_SCL"), ("R", "2.2k", "VADJ", "HDMI_SDA"),
-            ("R", "1.8k", "HDMI_5V", "DDC_SCL_5V"), ("R", "1.8k", "HDMI_5V", "DDC_SDA_5V")], S, 200, 215)
+    # DDC goes straight to the ADV7513, which reads the EDID itself
+    column([("R", "1.8k", "HDMI_5V", "DDC_SCL_5V"), ("R", "1.8k", "HDMI_5V", "DDC_SDA_5V")], S, 200, 215)
     P("U", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", None,
       {"1": "DDC_SCL_5V", "6": "DDC_SCL_5V", "3": "DDC_SDA_5V", "4": "DDC_SDA_5V", "2": "GND", "5": "HDMI_5V"},
       S, (370, 190))
-    P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": "PCA_VREF2"}, S, (250, 260))
-
-    # HPD 5 V -> 1.8 V (DIR low = B to A)
-    P("U", "Logic_LevelTranslator:SN74LVC1T45DBV", "SN74LVC1T45DBV", None,
-      {"1": "VADJ", "2": "GND", "3": "HDMI_HPD", "4": "HPD_5V_R", "5": "GND", "6": "+5V"}, S, (370, 260))
-    column([("R", "1k", "HPD_5V", "HPD_5V_R"), ("R", "100k", "HPD_5V", "GND"),
-            ("C", "100nF", "VADJ", "GND"), ("C", "100nF", "+5V", "GND")], S, 370, 285)
-    for n in ["TFP_DVDD", "TFP_PVDD", "TFP_TVDD"]:
-        P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": n}, S, (30 + 25 * ["TFP_DVDD", "TFP_PVDD", "TFP_TVDD"].index(n), 320))
-
-
-# ================================================================= Audio sheet
-def audio_sheet():
-    S = "audio"
-    P("U", "Audio:PCM5102A", "PCM5102A", None,
-      {"1": "AUD_3V3", "2": "DAC_CAPP", "3": "GND", "4": "DAC_CAPM", "5": "DAC_VNEG", "6": "DAC_OUTL",
-       "7": "DAC_OUTR", "8": "AUD_3V3", "9": "GND", "10": "GND", "11": "GND", "12": "GND",
-       "13": "I2S_BCK", "14": "I2S_DIN", "15": "I2S_LRCK", "16": "GND", "17": "AUDIO_EN",
-       "18": "VADJ", "19": "GND", "20": "VADJ"}, S, (70, 80), fields={"MPN": "PCM5102APWR"})
-    column([("FB", "", "+3V3", "AUD_3V3"), ("C", "10uF", "AUD_3V3", "GND"),
-            ("C", "100nF", "AUD_3V3", "GND"), ("C", "100nF", "AUD_3V3", "GND"),
-            ("C", "100nF", "VADJ", "GND"), ("C", "1uF", "VADJ", "GND"),
-            ("C", "2.2uF", "DAC_CAPP", "DAC_CAPM"), ("C", "2.2uF", "DAC_VNEG", "GND"),
-            ("R", "100k", "AUDIO_EN", "GND")], S, 30, 140)
-    # output filter (470R/2.2nF per TI), then 33k into the amp's 26.4k R_IN (-6 dB) ~ 0.44x
-    column([("R", "470R", "DAC_OUTL", "DAC_LF"), ("C", "2.2nF", "DAC_LF", "GND"),
-            ("R", "33k", "DAC_LF", "AMP_INL_AC"), ("C", "1uF", "AMP_INL_AC", "AMP_INL"),
-            ("R", "470R", "DAC_OUTR", "DAC_RF"), ("C", "2.2nF", "DAC_RF", "GND"),
-            ("R", "33k", "DAC_RF", "AMP_INR_AC"), ("C", "1uF", "AMP_INR_AC", "AMP_INR")], S, 130, 140)
-    P("U", "Amplifier_Audio:TPA6132A2RTE", "TPA6132A2RTE", None,
-      {"1": "AMP_INL", "2": "GND", "3": "GND", "4": "AMP_INR", "5": "HP_R", "6": "GND", "7": "GND",
-       "8": "AMP_HPVSS", "9": "AMP_CPN", "10": "GND", "11": "AMP_CPP", "12": "AMP_HPVDD", "13": "AUDIO_EN",
-       "14": "AUD_3V3", "15": "GND", "16": "HP_L", "17": "GND"}, S, (200, 80), fields={"MPN": "TPA6132A2RTER"})
-    column([("C", "2.2uF", "AUD_3V3", "GND"), ("C", "1uF", "AMP_CPP", "AMP_CPN"),
-            ("C", "2.2uF", "AMP_HPVDD", "GND"), ("C", "2.2uF", "AMP_HPVSS", "GND")], S, 230, 140)
-    P("J", "Connector_Audio:AudioJack3", "PHONES", "Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal",
-      {"T": "HP_L", "R": "HP_R", "S": "GND"}, S, (290, 80), fields={"MPN": "CUI SJ-3523-SMT-TR"})
-    for k, n in enumerate(["AUD_3V3", "AMP_HPVDD", "AMP_HPVSS"]):
-        P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": n}, S, (300 + 20 * k, 140))
+    column([("R", "1k", "HPD_5V", "HPD_5V_R"), ("R", "10k", "HPD_5V", "GND")], S, 370, 285)
+    for i, n in enumerate(["ADV_DVDD", "ADV_AVDD", "ADV_PVDD", "ADV_3V3"]):
+        P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": n}, S, (30 + 25 * i, 335))
 
 
 # ================================================================= USB sheet
 def usb_sheet():
+    """One USB3320C ULPI transceiver per port (Microchip DS00001792E, figure 8-3: host, ULPI output clock).
+    The host controller is in the FPGA."""
     S = "usb"
     P("X", "Oscillator:ASE-xxxMHz", "ASE-12.000MHz", None,
-      {"1": "+3V3", "2": "GND", "3": "USB_CLK12", "4": "+3V3"}, S, (40, 60), fields={"MPN": "ASE-12.000MHZ-LC-T"})
-    column([("C", "100nF", "+3V3", "GND"), ("R", "33R", "USB_CLK12", "USB_XI0"), ("R", "33R", "USB_CLK12", "USB_XI1"),
-            ("R", "10k", "VADJ", "USB_RES_N"), ("R", "10k", "VADJ", "USB_SS0_N"), ("R", "10k", "VADJ", "USB_SS1_N"),
-            ("R", "10k", "VADJ", "USB_INT0"), ("R", "10k", "VADJ", "USB_INT1"),
-            ("R", "100k", "VADJ", "USB0_FLT_N"), ("R", "100k", "VADJ", "USB1_FLT_N")], S, 40, 90)
-    usbpins = {}
+      {"1": "+3V3", "2": "GND", "3": "USB_CLK12", "4": "+3V3"}, S, (40, 60), fields={"MPN": "ASEMB-12.000MHZ-LC-T"})
+    column([("C", "100nF", "+3V3", "GND"), ("R", "33R", "USB_CLK12", "USB_REF0"), ("R", "33R", "USB_CLK12", "USB_REF1"),
+            ("R", "10k", "USB_RES_N", "GND"),      # PHYs held in reset until the FPGA drives it
+            ("R", "10k", "VADJ", "USB0_FLT_N"), ("R", "10k", "VADJ", "USB1_FLT_N")], S, 40, 90)
     for i in range(2):
         x0 = 140 + i * 170
-        n = {"2": "VADJ", "3": "GND", "19": "GND", "23": "+3V3", "24": f"USB_XI{i}", "25": None,
-             "13": "USB_SCLK", "14": f"USB_SS{i}_N", "15": "USB_MISO", "16": "USB_MOSI", "17": None,
-             "18": f"USB_INT{i}", "12": "USB_RES_N", "20": f"USB{i}_DM_IC", "21": f"USB{i}_DP_IC",
-             "22": f"VBUS{i}", "26": f"USB{i}_FLT_N"}
-        for p in [27, 28, 29, 30, 31, 32, 1]:
-            n[str(p)] = None   # GPIN1..7 (internal pull-ups)
-        for p in range(4, 12):
-            n[str(p)] = None   # GPOUT0..7
-        P("U", "fmc_io:MAX3421E", "MAX3421EEHJ+", "Package_QFP:TQFP-32_7x7mm_P0.8mm", n, S, (x0, 70),
-          fields={"MPN": "MAX3421EEHJ+"})
-        column([("C", "1uF", "+3V3", "GND"), ("C", "100nF", "+3V3", "GND"), ("C", "100nF", "VADJ", "GND"),
-                ("C", "1uF", f"VBUS{i}", "GND"),
-                ("R", "33R 1%", f"USB{i}_DP_IC", f"USB{i}_DP"), ("R", "33R 1%", f"USB{i}_DM_IC", f"USB{i}_DM")],
-               S, x0, 130)
+        u = f"USB{i}_"
+        n = {"1": u + "CLK_IC", "2": u + "NXT", "31": u + "DIR", "29": u + "STP", "27": "USB_RES_N",
+             "28": "VADJ", "30": "VADJ", "32": "VADJ", "20": "+3V3", "21": "+3V3",   # external 3.3 V: VBAT = VDD33
+             "8": "GND", "11": "VADJ", "14": "GND",                                   # REFSEL = 010: 12 MHz
+             "26": f"USB_REF{i}", "25": None, "12": None, "15": None, "16": None,
+             "24": u + "RBIAS", "23": "GND", "22": u + "VBUS_SNS", "17": u + "PWR_EN",
+             "18": u + "DP", "19": u + "DM", "33": "GND"}
+        for k, pin in enumerate([3, 4, 5, 6, 7, 9, 10, 13]):
+            n[str(pin)] = f"{u}D{k}"
+        P("U", "fmc_io:USB3320C", "USB3320C-EZK", None, n, S, (x0, 70), fields={"MPN": "USB3320C-EZK-TR"})
+        column([("C", "2.2uF", "+3V3", "GND"), ("C4", "100nF", "+3V3", "GND"),
+                ("C4", "100nF", "VADJ", "GND"), ("C4", "100nF", "VADJ", "GND"),
+                ("C4", "100nF", "VADJ", "GND"), ("C4", "100nF", "VADJ", "GND"),    # pins 28, 30, 32, 11
+                ("R4", "8.06k 1%", u + "RBIAS", "GND"), ("R", "33R", u + "CLK_IC", u + "CLK"),
+                ("R", "10k", f"VBUS{i}", u + "VBUS_SNS"), ("R", "100k", u + "PWR_EN", "GND")], S, x0, 130)
+        # port power, switched by the PHY's CPEN (ULPI OTG Control: DrvVbus)
         P("U", "Power_Management:TPS2051CDBV", "TPS2051CDBV", None,
-          {"5": "+5V", "4": "+5V", "1": f"VBUS{i}", "2": "GND", "3": f"USB{i}_FLT_N"}, S, (x0 + 60, 140))
+          {"5": "+5V", "4": u + "PWR_EN", "1": f"VBUS{i}", "2": "GND", "3": u + "FLT_N"}, S, (x0 + 60, 140))
         column([("C", "100nF", "+5V", "GND"), ("C", "100uF 6.3V", f"VBUS{i}", "GND"),
                 ("C", "100nF", f"VBUS{i}", "GND")], S, x0 + 60, 165)
         P("U", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", None,
-          {"1": f"USB{i}_DP", "6": f"USB{i}_DP", "3": f"USB{i}_DM", "4": f"USB{i}_DM", "2": "GND", "5": f"VBUS{i}"},
+          {"1": u + "DM", "6": u + "DM", "3": u + "DP", "4": u + "DP",   # in the order of the PHY's pins
+           "2": "GND", "5": f"VBUS{i}"},
           S, (x0 + 60, 210))
     P("J", "Connector:USB_A_Stacked", "USB_A_x2", "Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked",
       {"1": "VBUS0", "2": "USB0_DM", "3": "USB0_DP", "4": "GND", "5": "VBUS1", "6": "USB1_DM", "7": "USB1_DP",
-       "8": "GND", "SH": "GND"}, S, (500, 80), fields={"MPN": "Wurth 61400826021"})
+       "8": "GND", "SH": "GND"}, S, (500, 80), fields={"MPN": "USB30-AF-010"})  # CHIN-BAN; same land pattern as Wurth 61400826021
 
 
 def build():
     PARTS.clear()
-    fmc_sheet(); power_sheet(); hdmi_sheet(); audio_sheet(); usb_sheet()
+    fmc_sheet(); power_sheet(); hdmi_sheet(); usb_sheet()
     # reference designators
     counters = {}
     reserved = {p.ref for p in PARTS if p.ref}
@@ -366,7 +350,6 @@ def build():
 SHEETS = [  # name, title, paper
     ("fmc", "FMC LPC connector, FRU EEPROM, spare I/O", "A3"),
     ("power", "Power: 12 V -> 5 V buck", "A4"),
-    ("hdmi", "HDMI / DVI output (TFP410)", "A2"),
-    ("audio", "Stereo audio output (PCM5102A + TPA6132A2)", "A4"),
-    ("usb", "2x USB host (MAX3421E)", "A2"),
+    ("hdmi", "HDMI output with audio (ADV7513)", "A2"),
+    ("usb", "2x USB 2.0 port (USB3320 ULPI PHYs)", "A2"),
 ]

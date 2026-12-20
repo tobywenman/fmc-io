@@ -15,7 +15,7 @@ def U(*k):
 
 
 ROOT_UUID = U("root")
-SHORT = {"fmc": "FMC", "power": "Power", "hdmi": "HDMI", "audio": "Audio", "usb": "USB"}
+SHORT = {"fmc": "FMC", "power": "Power", "hdmi": "HDMI", "usb": "USB"}
 PAPER = {"A4": (297, 210), "A3": (420, 297), "A2": (594, 420)}
 
 # ---------------------------------------------------------------- symbol helpers
@@ -74,22 +74,39 @@ def make_box_symbol(name, ref, units, descr, fp="", datasheet=""):
     return s
 
 
-def max3421e():
-    I, O, B, PW, P_ = "input", "output", "bidirectional", "power_in", "passive"
-    left = [("23", "VCC", PW), ("2", "VL", PW), ("", "", ""), ("24", "XI", I), ("25", "XO", O), ("", "", ""),
-            ("12", "~{RES}", I), ("13", "SCLK", I), ("14", "~{SS}", I), ("16", "MOSI", B), ("15", "MISO", "tri_state"),
-            ("18", "INT", O), ("17", "GPX", O)]
-    right = [("21", "D+", B), ("20", "D-", B), ("22", "VBCOMP", I), ("", "", "")]
-    gpin = [("26", "GPIN0"), ("27", "GPIN1"), ("28", "GPIN2"), ("29", "GPIN3"), ("30", "GPIN4"),
-            ("31", "GPIN5"), ("32", "GPIN6"), ("1", "GPIN7")]
-    right += [(n, nm, I) for n, nm in gpin]
-    right += [(str(4 + k), f"GPOUT{k}", O) for k in range(8)]
-    # pad left to same length for nicer box
-    return make_box_symbol("MAX3421E", "U", [dict(left=left, right=right, bottom=[("3", "GND", PW), ("19", "GND", "passive")],
-                                                  width=20.32)],
-                           "USB peripheral/host controller with SPI interface, TQFP-32 (pinout per Maxim 19-3953 Rev 4)",
-                           "Package_QFP:TQFP-32_7x7mm_P0.8mm",
-                           "https://www.analog.com/media/en/technical-documentation/data-sheets/max3421e.pdf")
+def usb3320():
+    I, O, B, PW, P_, NC = "input", "output", "bidirectional", "power_in", "passive", "no_connect"
+    left = [("1", "CLKOUT", O), ("31", "DIR", O), ("2", "NXT", O), ("29", "STP", I)]
+    left += [(str(p), f"DATA{i}", B) for i, p in enumerate([3, 4, 5, 6, 7, 9, 10, 13])]
+    left += [("", "", ""), ("27", "~{RESET}", I), ("26", "REFCLK", I), ("25", "XO", O),
+             ("8", "REFSEL0", I), ("11", "REFSEL1", I), ("14", "REFSEL2", I)]
+    right = [("32", "VDDIO", PW), ("28", "VDD18", PW), ("30", "VDD18", PW), ("21", "VBAT", PW), ("20", "VDD33", P_),
+             ("", "", ""), ("18", "DP", B), ("19", "DM", B), ("22", "VBUS", P_), ("23", "ID", I), ("17", "CPEN", O),
+             ("", "", ""), ("24", "RBIAS", P_), ("15", "SPK_L", P_), ("16", "SPK_R", P_), ("12", "NC", NC)]
+    return make_box_symbol("USB3320C", "U", [dict(left=left, right=right, bottom=[("33", "GND", PW)], width=25.4)],
+                           "Hi-Speed USB 2.0 ULPI transceiver, QFN-32 (pinout per Microchip DS00001792E table 2-1)",
+                           "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm_ThermalVias",
+                           "https://ww1.microchip.com/downloads/en/DeviceDoc/00001792E.pdf")
+
+
+def adv7513():
+    I, B, PW, P_ = "input", "bidirectional", "power_in", "passive"
+    dpins = [62, 61, 60, 59, 58, 57, 56, 55, 54, 52, 50, 49] + list(range(48, 36, -1))
+    left = [("53", "CLK", I), ("63", "DE", I), ("64", "HSYNC", I), ("2", "VSYNC", I)]
+    left += [(str(p), f"D{i}", I) for i, p in enumerate(dpins)]
+    left += [("", "", ""), ("9", "SCLK", I), ("10", "LRCLK", I), ("5", "I2S0", I), ("6", "I2S1", I), ("7", "I2S2", I),
+             ("8", "I2S3", I), ("3", "SPDIF", I), ("4", "MCLK", I)]
+    right = [("1", "DVDD", PW), ("11", "DVDD", PW), ("31", "DVDD", PW), ("51", "DVDD", PW), ("15", "AVDD", PW),
+             ("19", "AVDD", PW), ("25", "AVDD", PW), ("12", "PVDD", PW), ("13", "BGVDD", PW), ("29", "DVDD_3V", PW),
+             ("", "", ""), ("18", "TXC+", "output"), ("17", "TXC-", "output"), ("21", "TX0+", "output"),
+             ("20", "TX0-", "output"), ("24", "TX1+", "output"), ("23", "TX1-", "output"), ("27", "TX2+", "output"),
+             ("26", "TX2-", "output"), ("", "", ""), ("33", "DDCSCL", B), ("34", "DDCSDA", B), ("16", "HPD", I),
+             ("30", "CEC", P_), ("32", "CEC_CLK", I), ("", "", ""), ("35", "SCL", I), ("36", "SDA", B),
+             ("28", "INT", "open_collector"), ("22", "PD/AD", I), ("14", "R_EXT", P_)]
+    return make_box_symbol("ADV7513", "U", [dict(left=left, right=right, bottom=[("65", "EPAD", PW)], width=30.48)],
+                           "165 MHz HDMI 1.4 transmitter, 24-bit video + I2S audio, LQFP-64-EP (pinout per ADI data sheet Rev. 0)",
+                           "Package_QFP:LQFP-64-1EP_10x10mm_P0.5mm_EP5x5mm_ThermalVias",
+                           "https://www.analog.com/media/en/technical-documentation/data-sheets/ADV7513.pdf")
 
 
 def fmc_lpc():
@@ -117,7 +134,7 @@ def power_sym(name):
     return s
 
 
-CUSTOM = {"fmc_io:MAX3421E": max3421e, "fmc_io:FMC_LPC": fmc_lpc}
+CUSTOM = {"fmc_io:USB3320C": usb3320, "fmc_io:ADV7513": adv7513, "fmc_io:FMC_LPC": fmc_lpc}
 
 
 def get_libsym(lib_id):
@@ -289,7 +306,7 @@ def main():
     # ---- root sheet
     root = ["kicad_sch", ["version", 20260306], ["generator", Str("eeschema")], ["generator_version", Str("10.0")],
             ["uuid", ROOT_UUID], ["paper", Str("A4")],
-            ["title_block", ["title", Str("FMC-IO: HDMI + 2x USB host + audio mezzanine")], ["date", Str("2026-12-15")],
+            ["title_block", ["title", Str("FMC-IO: HDMI (video + audio) + 2x USB 2.0 mezzanine")], ["date", Str("2026-12-15")],
              ["rev", Str("A")], ["company", Str("for ALINX AXKU3 (VADJ = 1.8 V)")]],
             ["lib_symbols"]]
     for i, (name, title, paper) in enumerate(design.SHEETS):
@@ -317,23 +334,19 @@ NOTES = {
     "root": "Design notes\n"
             "- Mezzanine for any VITA 57.1 carrier with VADJ = 1.8 V (ALINX AXKU3 default; HP banks 64/65).\n"
             "- Uses the LPC subset only (LA00-LA33), which is all the AXKU3 routes; plugs into its HPC socket.\n"
-            "- Front panel (61 mm edge): 3.5 mm headphone jack, HDMI type A, 2x stacked USB-A.\n"
-            "- HDMI: TFP410 TMDS transmitter (DVI 1.0 signalling on an HDMI connector: video up to 165 MHz,\n"
-            "  1080p60; no HDMI audio/InfoFrames). 24-bit single-edge, rising, differential IDCK, VREF=0.86 V.\n"
-            "- USB: 2x MAX3421E host controllers on one SPI bus (separate SS/INT), LS/FS devices (keyboard/mouse/hub).\n"
-            "- Audio: PCM5102A I2S DAC (3-wire, PLL from BCK) -> TPA6132A2 ground-centred headphone amp.\n"
-            "- Power: 12P0V -> TPS62130 -> 5 V (USB VBUS 0.5 A/port, HDMI +5V); 3P3V for TFP410/MAX3421E/audio.\n"
+            "- Front panel (61 mm edge): HDMI type A, 2x stacked USB-A.\n"
+            "- HDMI: ADV7513 transmitter, 24-bit RGB up to 165 MHz (1080p60) with I2S audio. It needs register\n"
+            "  setup over I2C (7-bit address 0x39) before it sends any picture.\n"
+            "- USB: a USB3320C ULPI PHY (LS/FS/HS) per port; the host controller is in the FPGA.\n"
+            "- Power: 12P0V -> TPS62130 -> 5 V (USB VBUS 0.5 A/port, HDMI +5V); 3P3V for the USB PHYs and the ADV7513 (1.8 V LDO).\n"
             "- See FPGA_PINOUT.md for the LA pin <-> FPGA ball map for the AXKU3.",
-    "hdmi": "TFP410 strap mode (ISEL=0): BSEL=1 24-bit, EDGE=1 latch on rising IDCK, DSEL=1 differential clock.\n"
-            "Drive HDMI_CLK_P/N from the FPGA as DIFF_SSTL18 (or DIFF_HSTL_I_18) - TI recommends a differential IDCK in low-swing mode.\n"
-            "VREF = 1.8 V * 1.0k/2.1k = 0.857 V (spec 0.55..0.9 V): data VIH = VREF+0.2 V, VIL = VREF-0.2 V.\n"
+    "hdmi": "ADV7513: video and I2S inputs are 1.8 V logic straight from the FPGA. D[23:16]=R, D[15:8]=G, D[7:0]=B.\n"
+            "Registers over I2C (HDMI_SCL/SDA, 1.8 V) at 7-bit address 0x39 (PD/AD low). INT is open-drain, active low.\n"
+            "DDC and HPD are 5 V tolerant and connect straight to the sink; EDID is read through the chip's registers.\n"
             "TMDS pairs: 100 ohm differential, length-matched within pair (<0.1 mm) and between pairs (<2 mm).",
-    "usb": "MAX3421E: VL = VADJ so SPI/INT/RES are 1.8 V and connect straight to the FPGA.\n"
-           "One 12 MHz 3.3 V oscillator drives XI of both chips (allowed per datasheet; XO left open).\n"
-           "Port over-current (TPS2051C FLT#) is readable on GPIN0 of each MAX3421E. D+/D-: 90 ohm differential.",
-    "audio": "PCM5102A with DVDD = LDOO = 1.8 V (VADJ) for 1.8 V I2S inputs. SCK tied low -> internal PLL from BCK.\n"
-             "AUDIO_EN drives XSMT (soft un-mute) and the headphone amp EN; pulled low (muted) until the FPGA drives it.\n"
-             "DAC 2.1 Vrms -> 33k into TPA6132A2 R_IN 26.4k (gain -6 dB) keeps the amp input < 1.8 V peak.",
+    "usb": "USB3320C ULPI PHYs; the host controller is FPGA logic. VDDIO = VDD18 = VADJ (1.8 V), 12 MHz reference (REFSEL = 010).\n"
+           "CLKOUT is 60 MHz to a clock-capable pin. VBUS is off until the link sets DrvVbus (CPEN drives the TPS2051C).\n"
+           "Port over-current (TPS2051C FLT#) goes to the FPGA. D+/D-: 90 ohm differential, short, no series resistors.",
     "power": "5 V source select JP1: default 1-2 = on-board buck from 12P0V. Cut and bridge 2-3 to use EXT_5V instead.\n"
              "Budget: 2x USB 0.5 A + HDMI 55 mA ~ 1.1 A @ 5 V ~ 0.55 A from 12P0V (FMC allows 1 A).",
     "fmc": "Uses VITA 57.1 LPC rows C/D/G/H. PRSNT_M2C_L grounded. TDI-TDO looped so the carrier JTAG chain is not broken.\n"

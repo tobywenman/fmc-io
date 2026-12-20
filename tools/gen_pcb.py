@@ -153,6 +153,9 @@ def main():
         if ds_url and ds_url != "~": fp.SetField("Datasheet", ds_url)
         for k, v in p.fields.items():
             fp.SetField(k, v)
+        for fld in fp.GetFields():              # only the reference designator goes on the silkscreen
+            if fld.GetName() not in ("Reference", "Value"):
+                fld.SetVisible(False)
         for pad in fp.Pads():
             nn = padnet.get((p.ref, pad.GetNumber()))
             if nn: pad.SetNet(net(nn))
@@ -195,33 +198,94 @@ def main():
             pad.SetSize(pcbnew.B_Cu, VECTOR2I(FromMM(3.6), FromMM(3.6)))
         put(r, x, y)
     # ---- front panel (61 mm edge, Y 4.7 .. 65.7)
-    J_AUD = find_ref("Connector_Audio:AudioJack3")
     J_HDMI = find_ref("Connector:HDMI_A")
     J_USB = find_ref("Connector:USB_A_Stacked")
-    put_front(J_AUD, "-y", 16.0)
-    put_front(J_HDMI, "+x", 31.6)
-    put_front(J_USB, "+y", 51.2)
+    put_front(J_HDMI, "+x", 36.1)
+    put_front(J_USB, "+y", 18.7)       # beside the high LA pins, which carry ULPI
     # ---- main ICs
-    U_TFP = find_ref("Video:TFP410PAP")
-    U_DAC = find_ref("Audio:PCM5102A")
-    U_AMP = find_ref("Amplifier_Audio:TPA6132A2RTE")
-    U_MAX0 = find_ref("fmc_io:MAX3421E", 0)
-    U_MAX1 = find_ref("fmc_io:MAX3421E", 1)
+    U_HDMI = find_ref("fmc_io:ADV7513")
+    U_PHY0 = find_ref("fmc_io:USB3320C", 0)
+    U_PHY1 = find_ref("fmc_io:USB3320C", 1)
     U_BUCK = find_ref("Regulator_Switching:TPS62130")
     U_EE = find_ref("Memory_EEPROM:M24C02-WMN")
     L_BUCK = find_ref("Device:L")
-    J_SPARE = find_ref("Connector_Generic:Conn_02x13_Odd_Even")
+    J_SPARE = find_ref("Connector_Generic:Conn_02x05_Odd_Even")
     J_EXT = find_ref("Connector_Generic:Conn_01x02")
-    put(U_TFP, 42.0, 31.0, 90)
-    put(U_DAC, 36.0, 13.0, 0)
-    put(U_AMP, 49.0, 13.0, 0)
-    put(U_MAX0, 33.0, 52.0, 90)
-    put(U_MAX1, 45.0, 52.0, 90)
-    put(U_BUCK, 22.0, 9.0, 0)
-    put(L_BUCK, 22.0, 15.5, 0)
-    put(U_EE, 23.0, 25.0, 0)
-    put(J_SPARE, 19.0, 64.6, 90)       # 2x13 along X near the Y=69 edge
-    put(J_EXT, 27.0, 2.6, 90)
+    # The TMDS lanes run straight from the ADV7513 (pins 17-27) through the ESD arrays to the HDMI
+    # connector, drawn by critical_routes.py.
+    put(U_HDMI, 42.0, 33.5, 90)
+    put(find_ref("Power_Protection:TPD4E05U06DQA", 0), 61.5, 33.25, 0)
+    put(find_ref("Power_Protection:TPD4E05U06DQA", 1), 61.5, 36.25, 0)
+    placed.append(((48.45, 31.4, 63.84, 38.0), "F", False, "TMDS lanes"))
+    put(U_PHY0, 43.0, 9.5, 0)         # ULPI towards J1, DP/DM towards the sockets
+    put(U_PHY1, 43.0, 20.5, 0)
+    # USB ESD arrays in line with DP/DM; the boxes are the pairs' way to the sockets (critical_routes.py)
+    esd = [r for r, (f, p) in by_ref.items() if p.sym == "Power_Protection:USBLC6-2SC6" and p.sheet == "usb"]
+    put(esd[0], 54.0, 10.5, 0)
+    put(esd[1], 54.0, 21.5, 0)
+    # port power switches on the sockets' side
+    sw = [r for r, (f, p) in by_ref.items() if p.sym == "Power_Management:TPS2051CDBV" and p.sheet == "usb"]
+    put(sw[0], 53.5, 5.0, 0)
+    put(sw[1], 51.8, 26.8, 0)
+    bulk = [r for r, (f, p) in by_ref.items() if p.value == "100uF 6.3V"]
+    put(bulk[1], 57.6, 29.1, 0)
+    put([r for r, (f, p) in by_ref.items() if p.value == "100nF" and p.nets.get("1") == "VBUS1"][0], 56.2, 26.2, 0)
+    vin = [r for r, (f, p) in by_ref.items() if p.sheet == "usb" and p.value == "100nF" and p.nets.get("1") == "+5V"]
+    put(vin[1], 52.3, 24.2, 0)
+    put([r for r, (f, p) in by_ref.items() if p.value == "100nF" and p.nets.get("1") == "VBUS0"][0], 56.9, 7.8, 0)
+    for box in [(45.9, 10.0, 52.0, 11.6), (56.0, 9.0, 58.4, 18.2), (58.0, 15.9, 60.0, 18.2),
+                (45.9, 20.4, 60.0, 22.6)]:
+        placed.append((box, "F", False, "USB pairs"))
+    # 12 V -> 5 V converter, away from the USB PHYs: input capacitors at PVIN, inductor at SW, output
+    # capacitors at the inductor; its copper is in critical_routes.py
+    put(U_BUCK, 45.0, 54.0, 0)
+    put(L_BUCK, 39.5, 53.75, 180)
+    def pw(value, k=0):
+        return [r for r, (f, p) in by_ref.items() if p.sheet == "power" and p.value == value][k]
+    for r, x, y, rot in [(pw("10uF 25V", 0), 49.1, 52.8, 0), (pw("10uF 25V", 1), 49.1, 55.0, 0), (pw("100nF"), 49.8, 50.5, 0),
+                         (pw("22uF", 0), 33.8, 52.5, 180), (pw("22uF", 1), 33.8, 55.1, 180), (pw("100k"), 46.6, 50.2, 180),
+                         (pw("3.3nF"), 48.3, 57.7, 270), (pw("523k 1%"), 42.2, 57.6, 0), (pw("100k 1%"), 45.3, 57.6, 0),
+                         (find_ref("Jumper:SolderJumper_3_Bridged12"), 37.6, 60.2, 0), (pw("47uF"), 42.3, 61.6, 0)]:
+        put(r, x, y, rot)
+    for box in [(34.7, 50.6, 45.6, 51.4), (34.7, 55.0, 36.6, 60.8), (47.4, 48.3, 48.8, 52.0), (43.8, 55.4, 49.0, 57.0),
+                (37.0, 60.9, 41.0, 62.2), (30.7, 51.9, 33.4, 55.7), (50.0, 52.2, 51.8, 55.6)]:
+        placed.append((box, "F", False, "buck"))
+    # ---- parts that belong to one IC pin: bypass capacitors, reference resistors, supply filters.
+    # critical_routes.py joins them to their pins.
+    def of(sheet, value, net, fp=None):
+        return [r for r, (f, p) in by_ref.items() if p.sheet == sheet and p.value == value and p.nets.get("1") == net
+                and (fp is None or p.fp == design.FP[fp])]
+    dv, av, pv, v3 = (of("hdmi", "100nF", "ADV_" + n, "C0402") for n in ("DVDD", "AVDD", "PVDD", "3V3"))
+    for r, x, y, rot in [(dv[0], 37.9, 41.3, 270), (dv[1], 42.95, 41.3, 270), (pv[0], 43.9, 41.3, 270),
+                         (of("hdmi", "887R 1%", "ADV_REXT")[0], 44.85, 41.3, 270), (av[0], 45.8, 41.3, 270),
+                         (dv[2], 50.2, 30.1, 0), (v3[0], 50.2, 31.05, 0), (dv[3], 33.9, 30.75, 180),
+                         (av[1], 50.3, 38.9, 0), (av[2], 53.0, 31.0, 0),
+                         (of("hdmi", "1k", "HPD_5V")[0], 48.0, 41.2, 180),
+                         (of("hdmi", "10uF", "ADV_DVDD")[0], 38.3, 44.5, 270), (of("hdmi", "10uF", "ADV_PVDD")[0], 41.0, 44.5, 270),
+                         (of("hdmi", "10uF", "ADV_AVDD")[0], 43.7, 44.5, 270), (of("hdmi", "10uF", "ADV_3V3")[0], 53.35, 29.5, 0)]:
+        put(r, x, y, rot)
+    for n, x in (("DVDD", 38.3), ("PVDD", 41.0), ("AVDD", 43.7)):
+        put([r for r, (f, p) in by_ref.items() if p.value == "10uH" and p.nets["2"] == "ADV_" + n][0], x, 48.2, 90)
+    U_LDO = find_ref("Regulator_Linear:TLV70018_SOT23-5")
+    put(U_LDO, 51.0, 45.5, 180)
+    put(of("hdmi", "1uF", "ADV_1V8")[0], 51.0, 48.1, 0)
+    put(of("hdmi", "1uF", "+3V3")[0], 54.0, 45.5, 90)
+    for i, (phy, yc) in enumerate(((U_PHY0, 9.5), (U_PHY1, 20.5))):
+        mine = lambda v, n, fp=None: of("usb", v, n, fp)
+        va, v33 = mine("100nF", "VADJ", "C0402")[4 * i:4 * i + 4], mine("100nF", "+3V3", "C0402")[i]
+        for r, x, y, rot in [(va[0], 43.35, yc - 4.1, 90), (va[1], 42.2, yc - 4.1, 90), (va[2], 41.0, yc - 4.1, 90),
+                             (va[3], 42.35, yc + 4.1, 270), (v33, 47.4, yc - 0.1, 0),
+                             (mine("8.06k 1%", f"USB{i}_RBIAS")[0], 47.4, yc - 1.75, 0),
+                             (mine("2.2uF", "+3V3")[i], 50.1, yc - 1.5, 0),
+                             (mine("33R", f"USB{i}_CLK_IC")[0], 38.25, yc - 2.6, 180)]:
+            put(r, x, y, rot)
+        placed.append(((40.2, yc - 5.8, 44.2, yc - 5.0), "F", False, "GND vias"))
+        placed.append(((35.5, yc - 1.8, 40.2, yc + 3.6), "F", False, "ULPI fan-out"))
+    placed.append(((36.0, 24.6, 46.0, 27.5), "F", False, "HDMI D12-D23 fan-out"))
+    placed.append(((32.5, 31.4, 36.5, 38.0), "F", False, "HDMI D0-D8 fan-out"))
+    put(U_EE, 23.0, 55.0, 0)
+    put(J_SPARE, 19.0, 64.6, 90)       # 2x5 along X near the Y=69 edge
+    put(J_EXT, 57.0, 62.5, 90)
 
     # ---------------------------------------------- greedy placement of everything else
     def fp_centre(ref):
@@ -247,10 +311,11 @@ def main():
         for q in seq:
             if q.ref == p.ref: break
             if q.sheet == p.sheet and q.ref[0] in "UX" and q.ref in placed_refs(): prev = q.ref
-        return prev or U_TFP
+        return prev or U_HDMI
 
-    anchors = {find_ref("Interface:PCA9306D"): J_HDMI, find_ref("Oscillator:ASE-xxxMHz"): U_MAX0,
+    anchors = {find_ref("Oscillator:ASE-xxxMHz"): U_PHY1,
                find_ref("Jumper:SolderJumper_3_Bridged12"): U_BUCK, find_ref("Device:LED"): U_BUCK}
+    anchors.update({r: of("hdmi", "10uF", "ADV_3V3")[0] for r, (f, p) in by_ref.items() if p.nets.get("2") == "ADV_3V3"})
     for r, (f, p) in by_ref.items():
         if p.sym == "Power_Protection:TPD4E05U06DQA": anchors[r] = J_HDMI
 
@@ -282,7 +347,7 @@ def main():
         place_near(p.ref, anchors.get(p.ref) or owner_of(p))
     for p in seq:
         if p.ref in placed_refs(): continue
-        place_near(p.ref, owner_of(p))
+        place_near(p.ref, anchors.get(p.ref) or owner_of(p))
 
     # ---------------------------------------------- planes
     def zone(netname, layer, prio=0):
@@ -342,6 +407,7 @@ def write_project():
         "net_settings": {
             "classes": [cls("Default", 0.15, 0.127, 0.55, 0.3, prio=2147483647),
                         cls("Power", 0.5, 0.2, 0.8, 0.4, prio=0),
+                        cls("Quiet", 0.25, 0.127, 0.55, 0.3, prio=3),
                         cls("TMDS_100R", 0.15, 0.2, 0.55, 0.3, dpw=0.15, dpg=0.2, prio=1),
                         cls("USB_90R", 0.2, 0.2, 0.55, 0.3, dpw=0.2, dpg=0.2, prio=2)],
             "meta": {"version": 4},
@@ -350,6 +416,7 @@ def write_project():
                                   ["+12V", "+5V", "/Power/+5V_BUCK", "/Power/+5V_EXT", "/Power/BUCK_SW", "VBUS*",
                                    "/USB/VBUS*", "HDMI_5V", "/HDMI/HDMI_5V", "+3V3",
                                    "GND"]] +
+                                 [{"netclass": "Quiet", "pattern": p} for p in ("VADJ", "*ADV_1V8", "*ADV_?VDD", "*ADV_3V3")] +
                                  [{"netclass": "TMDS_100R", "pattern": "*TMDS_*"},
                                   {"netclass": "USB_90R", "pattern": "*USB?_D[MP]"}]},
         "sheets": [[gen_sch.ROOT_UUID, "Root"]] + [[gen_sch.U("sheet", n), gen_sch.SHORT[n]] for n, _, _ in design.SHEETS],
