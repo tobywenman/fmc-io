@@ -48,6 +48,7 @@ FR_ARGS="--router.optimizer.max_passes=3" \
 python3 tools/postfix.py          # fix via annular rings / necked tracks left by the autorouter
 FINISH_KEEPOUT="149.1,131.4,160.6,138.0" python3 tools/finish_route.py   # join what is left, stitch GND islands
 python3 tools/widen_power.py      # widen supply tracks the autorouter necked down, where clearance allows
+python3 tools/silk_art.py fmc_io.kicad_pcb fmc_io.kicad_pcb   # silkscreen art, name and date
 python3 tools/gen_fpga.py         # XDC + FPGA_PINOUT.md
 python3 tools/jlc_export.py       # jlcpcb/ (LCSC numbers from tools/lcsc.csv)
 ```
