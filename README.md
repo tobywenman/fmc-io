@@ -94,6 +94,8 @@ checked as 0 issues.
   The buck's EN pin is driven by the carrier's power-good signal, PG_C2M (FMC pin D1), so 5 V comes up only
   once the carrier reports its supplies good. R3 (100k) pulls it up to 3P3V, so the buck still starts on a
   carrier that leaves D1 open. Never pull this net up to 12 V: it goes straight to the carrier.
+* **Test points.** Nine bare 1.5 mm pads on top, labelled on the silkscreen: 12V, 5V, 3V3, VADJ, 1V8 (the ADV7513's
+  LDO), 3V3AUX, PG (PG_C2M) and two GND. 5V is after JP1. There is nothing to fit, so they are not in the BOM.
 * **FMC housekeeping.** PRSNT_M2C_L grounded. TDI–TDO looped so the carrier's JTAG chain isn't
   broken. FRU EEPROM (M24C02) on 3P3VAUX at 0x50 + GA[1:0], as VITA 57.1 requires.
   The I2C pull-ups are fitted DNP.
@@ -115,7 +117,7 @@ checked as 0 issues.
 * Netlist cross-check (`tools/check_netlist.py`): every pin lands on the intended net in KiCad's own netlist.
 * PCB DRC (all severities): **0 errors, 0 unconnected items, 0 schematic-parity issues**. The remaining
   warnings are cosmetic silkscreen overlaps and the mounting holes differing from KiCad's library copy.
-* Every one of the 617 connected pads is on the net `tools/design.py` gives it.
+* Every one of the 626 connected pads is on the net `tools/design.py` gives it.
 * Bypass capacitors and bias/reference resistors measured from their pins (see Key design decisions).
 * Supply resistance along the copper: 5 V jumper to the far USB switch 9.5 mΩ, FMC 12 V to the
   converter 6 mΩ, USB switches to the sockets under 4 mΩ (from `tools/widen_power.py`'s widths).

@@ -213,7 +213,7 @@ def main():
         inst = ["instances", ["project", Str(PROJ), ["path", Str(f"/{ROOT_UUID}/{sheet_uuid[p.sheet]}"),
                                                     ["reference", Str(p.ref)], ["unit", p.unit]]]]
         item = ["symbol", ["lib_id", Str(lid)], ["at", X, Y, p.rot], ["unit", p.unit], ["body_style", 1],
-                ["exclude_from_sim", "no"], ["in_bom", "no" if p.ref.startswith(("#", "H", "JP")) else "yes"],
+                ["exclude_from_sim", "no"], ["in_bom", "no" if p.ref.startswith(("#", "H", "JP", "TP")) else "yes"],
                 ["on_board", "no" if p.ref.startswith("#") else "yes"], ["in_pos_files", "yes"],
                 ["dnp", "yes" if p.dnp else "no"], ["uuid", uid]] + props + \
                [["pin", Str(q["num"]), ["uuid", U("pin", p.ref, q["num"])]] for q in pins_] + [inst]

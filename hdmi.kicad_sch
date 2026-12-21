@@ -3574,6 +3574,122 @@
 			(embedded_fonts no)
 		)
 		(symbol
+			"fmc_io:TestPoint"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0.762) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Value"
+				"TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Description"
+				"test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"ki_keywords"
+				"test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol
+				"TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol
+				"TestPoint_1_1"
+				(pin
+					passive
+					line
+					(at 0 0 90)
+					(length 2.54)
+					(name
+						"1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
 			"fmc_io:USBLC6-2SC6"
 			(pin_names (hide yes))
 			(exclude_from_sim no)
@@ -5019,7 +5135,7 @@
 		(uuid 91eaab0f-f8e5-52a6-999b-545fef3a3350)
 		(property
 			"Reference"
-			"#PWR128"
+			"#PWR135"
 			(at 69.85 146.05 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5061,7 +5177,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR128")
+					(reference "#PWR135")
 					(unit 1)
 				)
 			)
@@ -5080,7 +5196,7 @@
 		(uuid 9214f529-d5c9-58c3-9d34-aba82a801791)
 		(property
 			"Reference"
-			"#PWR129"
+			"#PWR136"
 			(at 69.85 148.59 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5122,7 +5238,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR129")
+					(reference "#PWR136")
 					(unit 1)
 				)
 			)
@@ -5141,7 +5257,7 @@
 		(uuid fc3ff00f-35cd-5a64-b22f-bff1e981b022)
 		(property
 			"Reference"
-			"#PWR130"
+			"#PWR137"
 			(at 69.85 151.13 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5183,7 +5299,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR130")
+					(reference "#PWR137")
 					(unit 1)
 				)
 			)
@@ -5202,7 +5318,7 @@
 		(uuid b5f3a940-f7d5-5e05-8f62-c72072201d81)
 		(property
 			"Reference"
-			"#PWR131"
+			"#PWR138"
 			(at 69.85 153.67 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5244,7 +5360,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR131")
+					(reference "#PWR138")
 					(unit 1)
 				)
 			)
@@ -5263,7 +5379,7 @@
 		(uuid 864dd757-0968-55a7-8f2e-a995165f1739)
 		(property
 			"Reference"
-			"#PWR132"
+			"#PWR139"
 			(at 69.85 156.21 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5305,7 +5421,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR132")
+					(reference "#PWR139")
 					(unit 1)
 				)
 			)
@@ -5513,7 +5629,7 @@
 		(uuid 763cce55-e8db-5d84-852a-b37f49d51e75)
 		(property
 			"Reference"
-			"#PWR133"
+			"#PWR140"
 			(at 110.49 123.19 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5555,7 +5671,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR133")
+					(reference "#PWR140")
 					(unit 1)
 				)
 			)
@@ -5574,7 +5690,7 @@
 		(uuid b7760650-4d70-5dca-9c21-764d885226df)
 		(property
 			"Reference"
-			"#PWR134"
+			"#PWR141"
 			(at 110.49 125.73 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5616,7 +5732,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR134")
+					(reference "#PWR141")
 					(unit 1)
 				)
 			)
@@ -5713,7 +5829,7 @@
 		(uuid ab68d7bc-6ebf-5bb3-b65b-2e5c77db5eb6)
 		(property
 			"Reference"
-			"#PWR135"
+			"#PWR142"
 			(at 90.17 163.83 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5755,7 +5871,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR135")
+					(reference "#PWR142")
 					(unit 1)
 				)
 			)
@@ -5859,7 +5975,7 @@
 		(uuid 9fc80c05-c4df-5277-b9fc-4ca066b64fbc)
 		(property
 			"Reference"
-			"#PWR136"
+			"#PWR143"
 			(at 191.77 57.15 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5901,7 +6017,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR136")
+					(reference "#PWR143")
 					(unit 1)
 				)
 			)
@@ -5920,7 +6036,7 @@
 		(uuid b0293119-6bcf-50d4-87b8-04595b34a75b)
 		(property
 			"Reference"
-			"#PWR137"
+			"#PWR144"
 			(at 199.39 67.31 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5962,7 +6078,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR137")
+					(reference "#PWR144")
 					(unit 1)
 				)
 			)
@@ -5981,7 +6097,7 @@
 		(uuid 13027634-a248-5e31-a451-5d2997f9341d)
 		(property
 			"Reference"
-			"#PWR138"
+			"#PWR145"
 			(at 191.77 59.69 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6023,7 +6139,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR138")
+					(reference "#PWR145")
 					(unit 1)
 				)
 			)
@@ -6119,7 +6235,7 @@
 		(uuid af2ace53-4684-55f4-b9a3-34e8c7c52d1f)
 		(property
 			"Reference"
-			"#PWR139"
+			"#PWR146"
 			(at 195.58 80.01 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6161,7 +6277,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR139")
+					(reference "#PWR146")
 					(unit 1)
 				)
 			)
@@ -6180,7 +6296,7 @@
 		(uuid ada0c444-a956-533b-ac7a-907749172a7c)
 		(property
 			"Reference"
-			"#PWR140"
+			"#PWR147"
 			(at 203.2 80.01 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6222,7 +6338,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR140")
+					(reference "#PWR147")
 					(unit 1)
 				)
 			)
@@ -6314,7 +6430,7 @@
 		(uuid 8a3cc317-bcf2-54bf-a0d0-b5a2baa4cb90)
 		(property
 			"Reference"
-			"#PWR141"
+			"#PWR148"
 			(at 203.2 87.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6356,7 +6472,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR141")
+					(reference "#PWR148")
 					(unit 1)
 				)
 			)
@@ -6539,7 +6655,7 @@
 		(uuid 803938ff-ad73-5940-b18a-826c92a1a299)
 		(property
 			"Reference"
-			"#PWR142"
+			"#PWR149"
 			(at 34.29 207.01 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6581,7 +6697,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR142")
+					(reference "#PWR149")
 					(unit 1)
 				)
 			)
@@ -6673,7 +6789,7 @@
 		(uuid 1dfec69f-f732-5ae3-80f7-7d3893bfdf84)
 		(property
 			"Reference"
-			"#PWR143"
+			"#PWR150"
 			(at 34.29 214.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6715,7 +6831,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR143")
+					(reference "#PWR150")
 					(unit 1)
 				)
 			)
@@ -6807,7 +6923,7 @@
 		(uuid 0be17518-9844-52a4-8a6d-fbc9c7ab6e67)
 		(property
 			"Reference"
-			"#PWR144"
+			"#PWR151"
 			(at 34.29 222.25 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6849,7 +6965,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR144")
+					(reference "#PWR151")
 					(unit 1)
 				)
 			)
@@ -6941,7 +7057,7 @@
 		(uuid 41483aab-2c1a-535b-948c-ddc723047f6d)
 		(property
 			"Reference"
-			"#PWR145"
+			"#PWR152"
 			(at 34.29 229.87 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6983,7 +7099,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR145")
+					(reference "#PWR152")
 					(unit 1)
 				)
 			)
@@ -7075,7 +7191,7 @@
 		(uuid e3f33232-1fa4-550a-9486-34e1695832f1)
 		(property
 			"Reference"
-			"#PWR146"
+			"#PWR153"
 			(at 34.29 237.49 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7117,7 +7233,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR146")
+					(reference "#PWR153")
 					(unit 1)
 				)
 			)
@@ -7300,7 +7416,7 @@
 		(uuid b133a91d-38bc-57b3-9585-3bc8e2408558)
 		(property
 			"Reference"
-			"#PWR147"
+			"#PWR154"
 			(at 34.29 252.73 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7342,7 +7458,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR147")
+					(reference "#PWR154")
 					(unit 1)
 				)
 			)
@@ -7434,7 +7550,7 @@
 		(uuid d5e6494c-94e5-5be7-85a3-ef1dcbd582bb)
 		(property
 			"Reference"
-			"#PWR148"
+			"#PWR155"
 			(at 34.29 260.35 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7476,7 +7592,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR148")
+					(reference "#PWR155")
 					(unit 1)
 				)
 			)
@@ -7568,7 +7684,7 @@
 		(uuid 60e14f27-e7d4-5882-9100-f8fec3ce70a3)
 		(property
 			"Reference"
-			"#PWR149"
+			"#PWR156"
 			(at 34.29 267.97 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7610,7 +7726,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR149")
+					(reference "#PWR156")
 					(unit 1)
 				)
 			)
@@ -7702,7 +7818,7 @@
 		(uuid 5867301b-ac3c-586f-932e-586f3c5d1a9c)
 		(property
 			"Reference"
-			"#PWR150"
+			"#PWR157"
 			(at 34.29 275.59 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7744,7 +7860,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR150")
+					(reference "#PWR157")
 					(unit 1)
 				)
 			)
@@ -7927,7 +8043,7 @@
 		(uuid 388c1946-f39d-56f8-b416-d33bd525972d)
 		(property
 			"Reference"
-			"#PWR151"
+			"#PWR158"
 			(at 34.29 290.83 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7969,7 +8085,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR151")
+					(reference "#PWR158")
 					(unit 1)
 				)
 			)
@@ -8061,7 +8177,7 @@
 		(uuid a1b86ca8-8b78-51bc-955f-450aa23b6cdf)
 		(property
 			"Reference"
-			"#PWR152"
+			"#PWR159"
 			(at 34.29 298.45 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8103,7 +8219,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR152")
+					(reference "#PWR159")
 					(unit 1)
 				)
 			)
@@ -8195,7 +8311,7 @@
 		(uuid bd9427af-f20b-525f-9fd3-6ab9d159ea6e)
 		(property
 			"Reference"
-			"#PWR153"
+			"#PWR160"
 			(at 26.67 306.07 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8237,7 +8353,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR153")
+					(reference "#PWR160")
 					(unit 1)
 				)
 			)
@@ -8338,7 +8454,7 @@
 		(uuid 1f594d84-0543-5bc4-8917-8cc3a5f733de)
 		(property
 			"Reference"
-			"#PWR154"
+			"#PWR161"
 			(at 34.29 313.69 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8380,7 +8496,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR154")
+					(reference "#PWR161")
 					(unit 1)
 				)
 			)
@@ -8472,7 +8588,7 @@
 		(uuid 144d56ce-d3df-56ca-8c92-34f9ee47300f)
 		(property
 			"Reference"
-			"#PWR155"
+			"#PWR162"
 			(at 34.29 321.31 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8514,7 +8630,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR155")
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -8606,7 +8722,7 @@
 		(uuid b936695e-93be-5114-94be-3ec33cd83fb9)
 		(property
 			"Reference"
-			"#PWR156"
+			"#PWR163"
 			(at 114.3 199.39 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8648,7 +8764,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR156")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -8740,7 +8856,7 @@
 		(uuid e945d04c-56a3-5721-8f98-78188b2d6850)
 		(property
 			"Reference"
-			"#PWR157"
+			"#PWR164"
 			(at 114.3 207.01 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8782,7 +8898,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR157")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -8865,7 +8981,7 @@
 		(uuid 412021dc-8f62-5fd9-b69d-5b481f142ea8)
 		(property
 			"Reference"
-			"#PWR158"
+			"#PWR165"
 			(at 106.68 214.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8907,7 +9023,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR158")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -9010,7 +9126,7 @@
 		(uuid 478e20d9-62c4-5e8a-94d7-547b25389596)
 		(property
 			"Reference"
-			"#PWR159"
+			"#PWR166"
 			(at 106.68 222.25 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9052,7 +9168,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR159")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -9155,7 +9271,7 @@
 		(uuid 81f5c0ff-efbc-580c-8e98-69156d01765f)
 		(property
 			"Reference"
-			"#PWR160"
+			"#PWR167"
 			(at 106.68 229.87 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9197,7 +9313,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR160")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -9350,7 +9466,7 @@
 		(uuid 9e6ff446-8e8c-54b3-a213-fa577434a3a5)
 		(property
 			"Reference"
-			"#PWR161"
+			"#PWR168"
 			(at 289.56 72.39 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9392,7 +9508,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR161")
+					(reference "#PWR168")
 					(unit 1)
 				)
 			)
@@ -9579,7 +9695,7 @@
 		(uuid c2efba69-6856-50c6-9097-c90534c73377)
 		(property
 			"Reference"
-			"#PWR162"
+			"#PWR169"
 			(at 289.56 123.19 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9621,7 +9737,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR162")
+					(reference "#PWR169")
 					(unit 1)
 				)
 			)
@@ -9848,7 +9964,7 @@
 		(uuid c7adf59f-2563-57b3-8009-19af5161b36a)
 		(property
 			"Reference"
-			"#PWR163"
+			"#PWR170"
 			(at 394.97 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9890,7 +10006,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR163")
+					(reference "#PWR170")
 					(unit 1)
 				)
 			)
@@ -9927,7 +10043,7 @@
 		(uuid 9143534d-e28f-5cc3-a3ee-349182f998a2)
 		(property
 			"Reference"
-			"#PWR164"
+			"#PWR171"
 			(at 397.51 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9969,7 +10085,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR164")
+					(reference "#PWR171")
 					(unit 1)
 				)
 			)
@@ -10006,7 +10122,7 @@
 		(uuid f7be205b-8fe2-5c76-8caa-284f346f46a4)
 		(property
 			"Reference"
-			"#PWR165"
+			"#PWR172"
 			(at 400.05 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10048,7 +10164,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR165")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -10085,7 +10201,7 @@
 		(uuid 113df400-dd50-5fc5-9992-c9ec51b89490)
 		(property
 			"Reference"
-			"#PWR166"
+			"#PWR173"
 			(at 402.59 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10127,7 +10243,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR166")
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -10181,7 +10297,7 @@
 		(uuid 3e5535a3-29c0-57c5-ae83-d972326c62f3)
 		(property
 			"Reference"
-			"#PWR167"
+			"#PWR174"
 			(at 405.13 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10223,7 +10339,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR167")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)
@@ -10260,7 +10376,7 @@
 		(uuid 1e03e356-0f36-52f6-ad2c-48501a2a1148)
 		(property
 			"Reference"
-			"#PWR168"
+			"#PWR175"
 			(at 407.67 118.11 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10302,7 +10418,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR168")
+					(reference "#PWR175")
 					(unit 1)
 				)
 			)
@@ -10406,7 +10522,7 @@
 		(uuid 244e90fb-b273-53fb-9fae-2d6146b6aec0)
 		(property
 			"Reference"
-			"#PWR169"
+			"#PWR176"
 			(at 289.56 198.12 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10448,7 +10564,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR169")
+					(reference "#PWR176")
 					(unit 1)
 				)
 			)
@@ -10471,7 +10587,7 @@
 		(uuid e2156a21-bb90-5f2f-a247-07e8004da251)
 		(property
 			"Reference"
-			"#PWR170"
+			"#PWR177"
 			(at 279.4 193.04 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10513,7 +10629,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR170")
+					(reference "#PWR177")
 					(unit 1)
 				)
 			)
@@ -10532,7 +10648,7 @@
 		(uuid dee8f091-6b28-5c23-a6c6-c45ef7e39c08)
 		(property
 			"Reference"
-			"#PWR171"
+			"#PWR178"
 			(at 279.4 187.96 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10574,7 +10690,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR171")
+					(reference "#PWR178")
 					(unit 1)
 				)
 			)
@@ -10657,7 +10773,7 @@
 		(uuid 4ad0eb08-0779-5f14-8cd6-3b840012cd52)
 		(property
 			"Reference"
-			"#PWR172"
+			"#PWR179"
 			(at 285.75 214.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10699,7 +10815,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR172")
+					(reference "#PWR179")
 					(unit 1)
 				)
 			)
@@ -10718,7 +10834,7 @@
 		(uuid 993d4846-c303-5bb6-a7db-93123b5daf61)
 		(property
 			"Reference"
-			"#PWR173"
+			"#PWR180"
 			(at 293.37 214.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10760,7 +10876,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR173")
+					(reference "#PWR180")
 					(unit 1)
 				)
 			)
@@ -10852,7 +10968,7 @@
 		(uuid 19e8220a-41c8-5ddc-b983-060ce199649c)
 		(property
 			"Reference"
-			"#PWR174"
+			"#PWR181"
 			(at 293.37 222.25 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -10894,7 +11010,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR174")
+					(reference "#PWR181")
 					(unit 1)
 				)
 			)
@@ -11166,7 +11282,7 @@
 		(uuid ffabe873-b3d5-568c-9580-c6d6615bd3ff)
 		(property
 			"Reference"
-			"#PWR175"
+			"#PWR182"
 			(at 369.57 198.12 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -11208,7 +11324,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR175")
+					(reference "#PWR182")
 					(unit 1)
 				)
 			)
@@ -11418,7 +11534,7 @@
 		(uuid b34545bd-6c13-5313-9e8a-58a82d66c6cc)
 		(property
 			"Reference"
-			"#PWR176"
+			"#PWR183"
 			(at 373.38 292.1 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -11460,7 +11576,7 @@
 				"fmc_io"
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
-					(reference "#PWR176")
+					(reference "#PWR183")
 					(unit 1)
 				)
 			)
@@ -11749,6 +11865,75 @@
 			(justify right bottom)
 		)
 		(uuid 1af54649-7884-53b7-80a6-f54b38d7ce6c)
+	)
+	(symbol
+		(lib_id "fmc_io:TestPoint")
+		(at 234.95 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid 2fa7823b-0084-5144-b5e5-135563e6ae47)
+		(property
+			"Reference"
+			"TP9"
+			(at 234.95 56.69 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property
+			"Value"
+			"1V8"
+			(at 234.95 62.69 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property
+			"Footprint"
+			"TestPoint:TestPoint_Pad_D1.5mm"
+			(at 234.95 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 234.95 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid 33ce6d48-fa80-56d7-9f56-721bcf8de27b)
+		)
+		(instances
+			(project
+				"fmc_io"
+				(path
+					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/e2c5528a-c7e4-5562-ba70-1661ca13d96e"
+					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label
+		"ADV_1V8"
+		(at 234.95 59.69 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid 43f343c6-4fd9-546b-b6cd-08bbed6e5658)
 	)
 	(text
 		"ADV7513: video and I2S inputs are 1.8 V logic straight from the FPGA. D[23:16]=R, D[15:8]=G, D[7:0]=B.\nRegisters over I2C (HDMI_SCL/SDA, 1.8 V) at 7-bit address 0x39 (PD/AD low). INT is open-drain, active low.\nDDC and HPD are 5 V tolerant and connect straight to the sink; EDID is read through the chip's registers.\nTMDS pairs: 100 ohm differential, length-matched within pair (<0.1 mm) and between pairs (<2 mm)."

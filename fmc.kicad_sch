@@ -4544,6 +4544,122 @@
 			(embedded_fonts no)
 		)
 		(symbol
+			"fmc_io:TestPoint"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0.762) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Value"
+				"TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Description"
+				"test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"ki_keywords"
+				"test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol
+				"TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol
+				"TestPoint_1_1"
+				(pin
+					passive
+					line
+					(at 0 0 90)
+					(length 2.54)
+					(name
+						"1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
 			"fmc_io:VADJ"
 			(power global)
 			(pin_numbers (hide yes))
@@ -14873,6 +14989,127 @@
 				(path
 					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/28c790ff-a1d3-560f-9f7f-8bd9cf827cf5"
 					(reference "#PWR105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fmc_io:TestPoint")
+		(at 270.51 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid 35b90661-8f1b-55fc-943e-819a4c062bbd)
+		(property
+			"Reference"
+			"TP1"
+			(at 270.51 247.19 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property
+			"Value"
+			"3V3AUX"
+			(at 270.51 253.19 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property
+			"Footprint"
+			"TestPoint:TestPoint_Pad_D1.5mm"
+			(at 270.51 250.19 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 270.51 250.19 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid 6b5667e8-50ce-5829-90f7-63772747ea24)
+		)
+		(instances
+			(project
+				"fmc_io"
+				(path
+					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/28c790ff-a1d3-560f-9f7f-8bd9cf827cf5"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "fmc_io:+3V3_AUX")
+		(at 270.51 250.19 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid 5bfca62a-f097-56cb-8a05-10131dafd279)
+		(property
+			"Reference"
+			"#PWR106"
+			(at 270.51 250.19 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"+3V3_AUX"
+			(at 270.51 246.69 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 270.51 250.19 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 270.51 250.19 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid 0c9c8136-4ed9-572b-ad73-65c8cdbf9368)
+		)
+		(instances
+			(project
+				"fmc_io"
+				(path
+					"/0a8cbe2b-74b4-594e-aa98-8389904c3e89/28c790ff-a1d3-560f-9f7f-8bd9cf827cf5"
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)

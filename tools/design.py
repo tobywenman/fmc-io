@@ -98,6 +98,11 @@ def L10(a, b, sheet, pos):
              fields={"MPN": "MLP2520S100MT0S1"})
 
 
+def TP(label, net, sheet, pos):
+    """bare 1.5 mm probe pad; the label is printed on the silkscreen.  Nothing to fit or buy."""
+    return P("TP", "Connector:TestPoint", label, "TestPoint:TestPoint_Pad_D1.5mm", {"1": net}, sheet, pos)
+
+
 def small(kind, value, a, b, sheet, pos):
     """0402 part placed at its pin by gen_pcb.py"""
     q = {"R4": R, "C4": C}[kind](value, a, b, sheet, pos)
@@ -173,6 +178,8 @@ def fmc_sheet():
         P("H", "Mechanical:MountingHole_Pad", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_Pad",
           {"1": "GND"}, S, (200 + i * 15, 250))
 
+    TP("3V3AUX", "+3V3_AUX", S, (270, 250))
+
 
 # ================================================================= Power sheet
 def power_sheet():
@@ -204,6 +211,10 @@ def power_sheet():
             ("R", "2.2k", "+5V", "LED_PWR_A")], S, 230, 150)
     P("D", "Device:LED", "GREEN", FP["LED"], {"2": "LED_PWR_A", "1": "GND"}, S, (260, 157.48), rot=0)
     P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": "+5V"}, S, (280, 80))
+
+    for i, (label, net) in enumerate([("12V", "+12V"), ("5V", "+5V"), ("3V3", "+3V3"), ("VADJ", "VADJ"),
+                                      ("PG", "PG_C2M"), ("GND", "GND"), ("GND", "GND")]):
+        TP(label, net, S, (30 + i * 15, 165))
 
 
 # ================================================================= HDMI sheet
@@ -278,6 +289,8 @@ def hdmi_sheet():
     column([("R", "1k", "HPD_5V", "HPD_5V_R"), ("R", "10k", "HPD_5V", "GND")], S, 370, 285)
     for i, n in enumerate(["ADV_DVDD", "ADV_AVDD", "ADV_PVDD", "ADV_3V3"]):
         P("#FLG", "power:PWR_FLAG", "PWR_FLAG", None, {"1": n}, S, (30 + 25 * i, 335))
+
+    TP("1V8", "ADV_1V8", S, (235, 60))
 
 
 # ================================================================= USB sheet

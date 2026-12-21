@@ -89,6 +89,21 @@ def load_fp(fpid):
     return fp
 
 
+# test points: (label, x, y), in design.py's order for a label used twice
+TEST_POINTS = [("1V8", 54.5, 52.0), ("3V3", 58.5, 52.0), ("VADJ", 62.5, 52.0), ("12V", 54.5, 56.0), ("5V", 58.5, 56.0),
+               ("GND", 62.5, 56.0), ("GND", 33.0, 65.0), ("PG", 33.0, 61.0), ("3V3AUX", 32.0, 47.5)]
+
+
+def style_test_point(fp):
+    """print the rail's name on the silkscreen instead of the reference designator"""
+    fp.Reference().SetLayer(pcbnew.F_Fab)
+    v = fp.Value()
+    v.SetLayer(pcbnew.F_SilkS); v.SetVisible(True)
+    v.SetTextSize(VECTOR2I(FromMM(0.9), FromMM(0.9))); v.SetTextThickness(FromMM(0.15))
+    c = fp.GetPosition()
+    v.SetPosition(VECTOR2I(c.x, c.y - FromMM(1.75)))
+
+
 def bbox(fp, layers=("F.Courtyard", "B.Courtyard")):
     xs, ys = [], []
     for g in fp.GraphicalItems():
@@ -287,6 +302,10 @@ def main():
         placed.append(((35.5, yc - 1.8, 40.2, yc + 3.6), "F", False, "ULPI fan-out"))
     placed.append(((36.0, 24.6, 46.0, 27.5), "F", False, "HDMI D12-D23 fan-out"))
     placed.append(((32.5, 31.4, 36.5, 38.0), "F", False, "HDMI D0-D8 fan-out"))
+    tps = [r for r, (f, p) in by_ref.items() if p.prefix == "TP"]
+    for label, x, y in TEST_POINTS:
+        r = next(r for r in tps if by_ref[r][1].value == label)
+        tps.remove(r); style_test_point(put(r, x, y))
     put(U_EE, 23.0, 55.0, 0)
     put(J_SPARE, 19.0, 64.6, 90)       # 2x5 along X near the Y=69 edge
     put(J_EXT, 57.0, 62.5, 90)
