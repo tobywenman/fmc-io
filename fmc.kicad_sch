@@ -6723,9 +6723,25 @@
 			)
 		)
 	)
-	(no_connect
-		(at 140.97 -15.24)
-		(uuid ce8c8143-60a9-5576-81c5-f12c4e156ea7)
+	(global_label
+		"PG_C2M"
+		(shape passive)
+		(at 140.97 -15.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid 9e4e7a7f-e1ab-594b-b097-34fae70507b9)
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 140.97 -15.24 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "fmc_io:GND")

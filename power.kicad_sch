@@ -128,6 +128,122 @@
 			(embedded_fonts no)
 		)
 		(symbol
+			"fmc_io:+3V3"
+			(power global)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Value"
+				"+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"Description"
+				"Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property
+				"ki_keywords"
+				"global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol
+				"+3V3_0_1"
+				(polyline
+					(pts (xy -0.762 1.27) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 2.54) (xy 0.762 1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 0) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol
+				"+3V3_1_1"
+				(pin
+					power_in
+					line
+					(at 0 0 90)
+					(length 0)
+					(name
+						""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
 			"fmc_io:+5V"
 			(power global)
 			(pin_numbers (hide yes))
@@ -2240,14 +2356,25 @@
 			)
 		)
 	)
-	(label
-		"BUCK_EN"
+	(global_label
+		"PG_C2M"
+		(shape passive)
 		(at 69.85 74.93 180)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid 09837e41-240a-50c4-8dc7-8e1a0deea1db)
+		(uuid efcde8e5-5cb7-5e53-8143-27f213adffcd)
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 69.85 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
 	)
 	(label
 		"+5V_BUCK"
@@ -2972,7 +3099,7 @@
 		)
 	)
 	(symbol
-		(lib_id "fmc_io:+12V")
+		(lib_id "fmc_io:+3V3")
 		(at 146.05 97.79 90)
 		(unit 1)
 		(body_style 1)
@@ -2993,7 +3120,7 @@
 		)
 		(property
 			"Value"
-			"+12V"
+			"+3V3"
 			(at 146.05 94.29 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3032,14 +3159,25 @@
 			)
 		)
 	)
-	(label
-		"BUCK_EN"
+	(global_label
+		"PG_C2M"
+		(shape passive)
 		(at 153.67 97.79 0)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid 53ac2822-467b-5b24-957c-ee667fa9ee04)
+		(uuid 05b6177d-b1fa-5bf5-a527-e12c7d7039c7)
+		(property
+			"Intersheetrefs"
+			"${INTERSHEET_REFS}"
+			(at 153.67 97.79 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "fmc_io:C")

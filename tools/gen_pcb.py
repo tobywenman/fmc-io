@@ -82,6 +82,10 @@ def load_fp(fpid):
     if fp is None:
         raise SystemExit(f"footprint not found: {fpid}")
     fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    # No hole under 0.3 mm (JLC charges extra below that): the library's thermal vias are 0.2/0.5 mm.
+    for p in fp.Pads():
+        if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and p.GetDrillSize().x < FromMM(0.3):
+            p.SetDrillSize(pcbnew.VECTOR2I(FromMM(0.3), FromMM(0.3)))
     return fp
 
 
@@ -126,7 +130,7 @@ def main():
     ds.m_TrackMinWidth = FromMM(0.1)
     ds.m_MinClearance = FromMM(0.1)
     ds.m_ViasMinSize = FromMM(0.45)
-    ds.m_MinThroughDrill = FromMM(0.2)
+    ds.m_MinThroughDrill = FromMM(0.3)
     ds.m_HoleToHoleMin = FromMM(0.25)
     ds.m_CopperEdgeClearance = FromMM(0.3)
     add_outline(board)
@@ -243,7 +247,7 @@ def main():
     def pw(value, k=0):
         return [r for r, (f, p) in by_ref.items() if p.sheet == "power" and p.value == value][k]
     for r, x, y, rot in [(pw("10uF 25V", 0), 49.1, 52.8, 0), (pw("10uF 25V", 1), 49.1, 55.0, 0), (pw("100nF"), 49.8, 50.5, 0),
-                         (pw("22uF", 0), 33.8, 52.5, 180), (pw("22uF", 1), 33.8, 55.1, 180), (pw("100k"), 46.6, 50.2, 180),
+                         (pw("22uF", 0), 33.8, 52.5, 180), (pw("22uF", 1), 33.8, 55.1, 180), (pw("100k"), 46.53, 50.2, 180),
                          (pw("3.3nF"), 48.3, 57.7, 270), (pw("523k 1%"), 42.2, 57.6, 0), (pw("100k 1%"), 45.3, 57.6, 0),
                          (find_ref("Jumper:SolderJumper_3_Bridged12"), 37.6, 60.2, 0), (pw("47uF"), 42.3, 61.6, 0)]:
         put(r, x, y, rot)
@@ -392,7 +396,7 @@ def write_project():
         "meta": {"filename": "fmc_io.kicad_pro", "version": 3},
         "board": {"design_settings": {
             "rules": {"min_clearance": 0.1, "min_track_width": 0.1, "min_via_diameter": 0.45,
-                      "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.2, "min_hole_to_hole": 0.25,
+                      "min_via_annular_width": 0.075, "min_through_hole_diameter": 0.3, "min_hole_to_hole": 0.25,
                       "min_hole_clearance": 0.2, "min_copper_edge_clearance": 0.3, "min_connection": 0.1,
                       "min_microvia_diameter": 0.2, "min_microvia_drill": 0.1, "min_resolved_spokes": 1,
                       "min_silk_clearance": 0.0, "min_text_height": 0.6, "min_text_thickness": 0.08,

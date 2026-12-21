@@ -66,7 +66,7 @@ for name, up, un, e, ep, en, jp, jn in [("D2", "27", "26", E21, "1", "2", "1", "
 XV, XG = 49.3, 58.9
 for pin, name in (("25", "/HDMI/ADV_AVDD"), ("22", "/HDMI/ADV_PD"), ("19", "/HDMI/ADV_AVDD")):
     x, y = pad(U, pin)
-    track([(x, y), (XV, y)], name, 0.15); via(XV, y, name, 0.45, 0.2)
+    track([(x, y), (XV, y)], name, 0.15); via(XV, y, name, 0.45, 0.3)
 for e in (E21, E0C):
     (xl, y), (xr, _) = pad(e, "3"), pad(e, "8")
     track([(XG, y), (xl, y), (xr, y)], "GND", 0.2); via(XG, y, "GND")
@@ -140,7 +140,7 @@ track([pad(U, "28"), (46.2, 31.75)], "HDMI_INT_N", 0.15)   # the autorouter carr
 for at, (xv, yv), (pin_y) in (("N", (52.52, 31.72), 33.25), ("S", (49.1, 38.9), 36.25)):
     m = min((f.GetReference() for f in b.GetFootprints() if f.GetValue() == "100nF" and AV in [q.GetNetname() for q in f.Pads()]),
             key=lambda r: math.dist((xv, yv), pad(r, "1")))
-    track([(xv, yv), pad(m, "1")], AV, 0.3); via(xv, yv, AV, 0.45, 0.2)
+    track([(xv, yv), pad(m, "1")], AV, 0.3); via(xv, yv, AV, 0.45, 0.3)
     track([(XV, pin_y), (xv, yv)], AV, 0.4, pcbnew.B_Cu)
     x, y = pad(m, "2"); track([(x, y), (x + 0.72, y)], "GND", 0.3); via(x + 0.72, y, "GND")
 track([(XV, 36.25), (50.1, 35.45), (50.1, 34.05), (XV, 33.25)], AV, 0.4, pcbnew.B_Cu)
@@ -164,7 +164,7 @@ for i, u in enumerate(phys):
     xp, yp = pad(u, "1")
     track([(xp, yp), (40.0, yp), (40.0 - (yp - y), y), (x, y)], f"/USB/USB{i}_CLK_IC", 0.15)
 # ---------------------------------------------------------------- 12 V -> 5 V converter (TPS62130)
-V5, V12, SW, FB, SS, EN = "/Power/+5V_BUCK", "+12V", "/Power/BUCK_SW", "/Power/BUCK_FB", "/Power/BUCK_SS", "/Power/BUCK_EN"
+V5, V12, SW, FB, SS, EN = "/Power/+5V_BUCK", "+12V", "/Power/BUCK_SW", "/Power/BUCK_FB", "/Power/BUCK_SS", "PG_C2M"
 for y in (53.25, 53.75, 54.25): track([(43.54, y), (41.39, y)], SW, 0.25)
 track([(42.7, 53.75), (41.39, 53.75)], SW, 0.8)
 track([(37.61, 53.75), (35.27, 53.75)], V5, 1.2)
@@ -172,12 +172,13 @@ track([(35.27, 52.5), (35.27, 55.1), (35.27, 60.2), (36.3, 60.2)], V5, 0.8)
 track([(45.25, 52.54), (45.25, 51.4), (44.9, 51.05), (35.8, 51.05), (35.27, 51.58), (35.27, 52.5)], V5, 0.25)   # VOS sense
 track([(41.38, 57.6), (35.27, 57.6)], V5, 0.25)
 for y in (53.25, 53.75, 54.25): track([(46.46, y), (48.15, y)], V12, 0.25)
-track([(48.15, 55.0), (48.15, 48.9)], V12, 0.8)
-track([(48.15, 50.2), (47.42, 50.2)], V12, 0.3); track([(48.15, 50.5), (49.02, 50.5)], V12, 0.5)
+track([(48.15, 55.0), (48.15, 51.3)], V12, 0.8)
+track([(48.15, 51.3), (48.27, 51.18), (48.27, 49.1), (48.15, 48.9)], V12, 0.6)   # clears R3's 3.3 V pad
+track([(48.35, 50.5), (49.02, 50.5)], V12, 0.5)
 via(48.15, 48.9, V12, 0.8, 0.4)
 track([(44.25, 55.46), (44.25, 57.6)], FB, 0.15); track([(43.02, 57.6), (44.48, 57.6)], FB, 0.15)
 track([(46.46, 54.75), (47.0, 54.75), (47.0, 55.62), (48.3, 56.92)], SS, 0.15)
-track([(45.75, 52.54), (45.75, 50.23), (45.78, 50.2)], EN, 0.15)
+track([(45.75, 52.54), (45.75, 50.2)], EN, 0.15)
 track([(44.75, 52.54), (44.75, 53.4)], "GND", 0.25); track([(44.25, 52.4), (44.75, 52.4)], "GND", 0.25)
 for x in (44.75, 45.25): track([(x, 55.46), (x, 54.6)], "GND", 0.25)
 track([(45.25, 55.6), (45.75, 55.6)], "GND", 0.25)

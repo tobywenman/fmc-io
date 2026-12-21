@@ -55,7 +55,7 @@ python3 tools/jlc_export.py       # jlcpcb/ (LCSC numbers from tools/lcsc.csv)
 The board here also has hand edits between the autorouter and `finish_route.py`, because the router
 left both USB3320 STP pins (pin 29, between two VADJ pins) unrouted:
 
-* a 0.45/0.2 mm via 0.6 mm above pin 29 of U9 and of U12, so STP leaves on the inner layers;
+* a 0.45/0.3 mm via 0.6 mm above pin 29 of U9 and of U12, so STP leaves on the inner layers;
 * beside U12 that spot was taken by USB_REF1 on In2.Cu, so that track's straight run moved 0.45 mm
   down, under the chip.
 
@@ -91,6 +91,9 @@ checked as 0 issues.
   12 V worst case; FMC allows 1 A). The 3P3V rail feeds the USB3320s and the ADV7513. Solder jumper JP1 can switch the 5 V rail to the
   EXT_5V header if your carrier doesn't supply 12P0V. **Check that the AXKU3 actually
   puts 12 V on FMC pins C35/C37** before relying on the buck.
+  The buck's EN pin is driven by the carrier's power-good signal, PG_C2M (FMC pin D1), so 5 V comes up only
+  once the carrier reports its supplies good. R3 (100k) pulls it up to 3P3V, so the buck still starts on a
+  carrier that leaves D1 open. Never pull this net up to 12 V: it goes straight to the carrier.
 * **FMC housekeeping.** PRSNT_M2C_L grounded. TDI–TDO looped so the carrier's JTAG chain isn't
   broken. FRU EEPROM (M24C02) on 3P3VAUX at 0x50 + GA[1:0], as VITA 57.1 requires.
   The I2C pull-ups are fitted DNP.
@@ -112,7 +115,7 @@ checked as 0 issues.
 * Netlist cross-check (`tools/check_netlist.py`): every pin lands on the intended net in KiCad's own netlist.
 * PCB DRC (all severities): **0 errors, 0 unconnected items, 0 schematic-parity issues**. The remaining
   warnings are cosmetic silkscreen overlaps and the mounting holes differing from KiCad's library copy.
-* Every one of the 616 connected pads is on the net `tools/design.py` gives it.
+* Every one of the 617 connected pads is on the net `tools/design.py` gives it.
 * Bypass capacitors and bias/reference resistors measured from their pins (see Key design decisions).
 * Supply resistance along the copper: 5 V jumper to the far USB switch 9.5 mΩ, FMC 12 V to the
   converter 6 mΩ, USB switches to the sockets under 4 mΩ (from `tools/widen_power.py`'s widths).

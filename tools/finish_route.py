@@ -306,7 +306,7 @@ def plane_connected(grp):
 THIN = {"/HDMI/ADV_AVDD": 0.15, "/HDMI/ADV_PVDD": 0.15, "/HDMI/ADV_DVDD": 0.15}   # low-current supplies at 0.5 mm pitch pins
 
 
-SMALL_VIA = {"/HDMI/ADV_AVDD": (0.45, 0.2)}
+SMALL_VIA = {"/HDMI/ADV_AVDD": (0.45, 0.3)}
 
 
 def main():
@@ -335,7 +335,7 @@ def main():
                 grp = todo[0]
                 anchored = [g for c in cl if plane_connected(c) for g in c if g.GetClass() != "ZONE"]
                 path = None
-                for TW, (VIA_D, VIA_DR) in ((0.25, (0.55, 0.3)), (0.15, (0.55, 0.3)), (0.15, (0.45, 0.2))):
+                for TW, (VIA_D, VIA_DR) in ((0.25, (0.55, 0.3)), (0.15, (0.55, 0.3)), (0.15, (0.45, 0.3))):
                     for margin in (3.0, 6.0):
                         grid = Grid(board, net, bbox_of(grp, margin))
                         x0, y0 = grid.x0, grid.y0

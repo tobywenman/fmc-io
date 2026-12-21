@@ -120,7 +120,7 @@ def fmc_sheet():
     inv = {v: k for k, v in FMC_MAP.items()}
     fixed = {"GND": "GND", "12P0V": "+12V", "3P3V": "+3V3", "VADJ": "VADJ", "3P3VAUX": "+3V3_AUX",
              "PRSNT_M2C_L": "GND", "GA0": "FMC_GA0", "GA1": "FMC_GA1", "SCL": "FMC_SCL", "SDA": "FMC_SDA",
-             "TDI": "FMC_TDI_TDO", "TDO": "FMC_TDI_TDO"}
+             "TDI": "FMC_TDI_TDO", "TDO": "FMC_TDI_TDO", "PG_C2M": "PG_C2M"}
     for ui, row in enumerate("CDGH"):
         nets = {}
         for i in range(1, 41):
@@ -131,7 +131,7 @@ def fmc_sheet():
             elif name in inv:
                 nets[pin] = inv[name]
             else:
-                nets[pin] = None   # unused: DP0, GBTCLK0, CLK0/1_M2C, PG_C2M, VREF_A_M2C, TCK, TMS, TRST_L
+                nets[pin] = None   # unused: DP0, GBTCLK0, CLK0/1_M2C, VREF_A_M2C, TCK, TMS, TRST_L
         P("J", "fmc_io:FMC_LPC", "FMC_LPC_Mezzanine", "Connector_Samtec:Samtec_FMC_ASP-134604-01_4x40_Vertical",
           nets, S, (30 + ui * 95, 35), unit=ui + 1, ref="J1",
           fields={"MPN": "Samtec ASP-134604-01"})
@@ -179,7 +179,7 @@ def power_sheet():
     S = "power"
     # 12 V -> 5 V / 3 A buck for USB VBUS and HDMI +5V
     P("U", "Regulator_Switching:TPS62130", "TPS62130RGT", None,
-      {"10": "+12V", "11": "+12V", "12": "+12V", "13": "BUCK_EN", "1": "BUCK_SW", "2": "BUCK_SW",
+      {"10": "+12V", "11": "+12V", "12": "+12V", "13": "PG_C2M", "1": "BUCK_SW", "2": "BUCK_SW",
        "3": "BUCK_SW", "14": "+5V_BUCK", "5": "BUCK_FB", "4": None, "7": "GND", "8": "GND",
        "9": "BUCK_SS", "6": "GND", "15": "GND", "16": "GND", "17": "GND"},
       S, (80, 80), fields={"MPN": "TPS62130RGTR"})
@@ -188,7 +188,7 @@ def power_sheet():
     column([("C", "10uF 25V", "+12V", "GND"),
             ("C", "10uF 25V", "+12V", "GND"),
             ("C", "100nF", "+12V", "GND"),
-            ("R", "100k", "+12V", "BUCK_EN"),
+            ("R", "100k", "+3V3", "PG_C2M"),    # EN = carrier power good (3.3 V, so never pull it up to 12 V)
             ("C", "3.3nF", "BUCK_SS", "GND"),
             ("R", "523k 1%", "+5V_BUCK", "BUCK_FB"),
             ("R", "100k 1%", "BUCK_FB", "GND"),

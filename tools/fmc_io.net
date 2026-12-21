@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/home/toby/Documents/fmc-io/fmc_io.kicad_sch")
-		(date "2026-12-20T20:24:29")
+		(source "/tmp/claude-1000/s/754353441697/scratchpad/w/fmc_io.kicad_sch")
+		(date "2026-12-21T22:18:02")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu26.04.1")
 		(sheet
 			(number "1")
@@ -9795,6 +9795,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U12")
 				(pin "20")
 				(pinfunction "VDD33_20")
@@ -9979,11 +9984,6 @@
 				(ref "J1")
 				(pin "C37")
 				(pinfunction "12P0V_C37")
-				(pintype "passive")
-			)
-			(node
-				(ref "R3")
-				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -10886,22 +10886,6 @@
 		)
 		(net
 			(code "39")
-			(name "/Power/BUCK_EN")
-			(class "Default")
-			(node
-				(ref "R3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "13")
-				(pinfunction "EN_13")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "40")
 			(name "/Power/BUCK_FB")
 			(class "Default")
 			(node
@@ -10922,7 +10906,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "40")
 			(name "/Power/BUCK_SS")
 			(class "Default")
 			(node
@@ -10938,7 +10922,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "41")
 			(name "/Power/BUCK_SW")
 			(class "Power")
 			(node
@@ -10967,7 +10951,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "42")
 			(name "/Power/LED_PWR_A")
 			(class "Default")
 			(node
@@ -10983,7 +10967,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "43")
 			(name "/USB/USB0_CLK_IC")
 			(class "Default")
 			(node
@@ -10999,7 +10983,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "44")
 			(name "/USB/USB0_DM")
 			(class "Default")
 			(node
@@ -11028,7 +11012,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "45")
 			(name "/USB/USB0_DP")
 			(class "Default")
 			(node
@@ -11057,7 +11041,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "46")
 			(name "/USB/USB0_PWR_EN")
 			(class "Default")
 			(node
@@ -11079,7 +11063,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "47")
 			(name "/USB/USB0_RBIAS")
 			(class "Default")
 			(node
@@ -11095,7 +11079,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "48")
 			(name "/USB/USB0_VBUS_SNS")
 			(class "Default")
 			(node
@@ -11111,7 +11095,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "49")
 			(name "/USB/USB1_CLK_IC")
 			(class "Default")
 			(node
@@ -11127,7 +11111,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "50")
 			(name "/USB/USB1_DM")
 			(class "Default")
 			(node
@@ -11156,7 +11140,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "51")
 			(name "/USB/USB1_DP")
 			(class "Default")
 			(node
@@ -11185,7 +11169,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "52")
 			(name "/USB/USB1_PWR_EN")
 			(class "Default")
 			(node
@@ -11207,7 +11191,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "53")
 			(name "/USB/USB1_RBIAS")
 			(class "Default")
 			(node
@@ -11223,7 +11207,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "54")
 			(name "/USB/USB1_VBUS_SNS")
 			(class "Default")
 			(node
@@ -11239,7 +11223,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "55")
 			(name "/USB/USB_CLK12")
 			(class "Default")
 			(node
@@ -11260,7 +11244,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "56")
 			(name "/USB/USB_REF0")
 			(class "Default")
 			(node
@@ -11276,7 +11260,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "57")
 			(name "/USB/USB_REF1")
 			(class "Default")
 			(node
@@ -11292,7 +11276,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "58")
 			(name "/USB/VBUS0")
 			(class "Power")
 			(node
@@ -11330,7 +11314,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "59")
 			(name "/USB/VBUS1")
 			(class "Power")
 			(node
@@ -11368,7 +11352,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "60")
 			(name "GND")
 			(class "Power")
 			(node
@@ -12369,7 +12353,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "61")
 			(name "HDMI_CLK")
 			(class "Default")
 			(node
@@ -12386,7 +12370,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "62")
 			(name "HDMI_D0")
 			(class "Default")
 			(node
@@ -12403,7 +12387,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "63")
 			(name "HDMI_D1")
 			(class "Default")
 			(node
@@ -12420,7 +12404,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "64")
 			(name "HDMI_D2")
 			(class "Default")
 			(node
@@ -12437,7 +12421,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "65")
 			(name "HDMI_D3")
 			(class "Default")
 			(node
@@ -12454,7 +12438,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "66")
 			(name "HDMI_D4")
 			(class "Default")
 			(node
@@ -12471,7 +12455,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "67")
 			(name "HDMI_D5")
 			(class "Default")
 			(node
@@ -12488,7 +12472,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "68")
 			(name "HDMI_D6")
 			(class "Default")
 			(node
@@ -12505,7 +12489,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "69")
 			(name "HDMI_D7")
 			(class "Default")
 			(node
@@ -12522,7 +12506,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "70")
 			(name "HDMI_D8")
 			(class "Default")
 			(node
@@ -12539,7 +12523,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "71")
 			(name "HDMI_D9")
 			(class "Default")
 			(node
@@ -12556,7 +12540,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "72")
 			(name "HDMI_D10")
 			(class "Default")
 			(node
@@ -12573,7 +12557,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "73")
 			(name "HDMI_D11")
 			(class "Default")
 			(node
@@ -12590,7 +12574,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "74")
 			(name "HDMI_D12")
 			(class "Default")
 			(node
@@ -12607,7 +12591,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "75")
 			(name "HDMI_D13")
 			(class "Default")
 			(node
@@ -12624,7 +12608,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "76")
 			(name "HDMI_D14")
 			(class "Default")
 			(node
@@ -12641,7 +12625,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "77")
 			(name "HDMI_D15")
 			(class "Default")
 			(node
@@ -12658,7 +12642,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "78")
 			(name "HDMI_D16")
 			(class "Default")
 			(node
@@ -12675,7 +12659,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "79")
 			(name "HDMI_D17")
 			(class "Default")
 			(node
@@ -12692,7 +12676,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "80")
 			(name "HDMI_D18")
 			(class "Default")
 			(node
@@ -12709,7 +12693,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "81")
 			(name "HDMI_D19")
 			(class "Default")
 			(node
@@ -12726,7 +12710,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "82")
 			(name "HDMI_D20")
 			(class "Default")
 			(node
@@ -12743,7 +12727,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "83")
 			(name "HDMI_D21")
 			(class "Default")
 			(node
@@ -12760,7 +12744,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "84")
 			(name "HDMI_D22")
 			(class "Default")
 			(node
@@ -12777,7 +12761,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "85")
 			(name "HDMI_D23")
 			(class "Default")
 			(node
@@ -12794,7 +12778,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "86")
 			(name "HDMI_DE")
 			(class "Default")
 			(node
@@ -12811,7 +12795,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "87")
 			(name "HDMI_HSYNC")
 			(class "Default")
 			(node
@@ -12828,7 +12812,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "88")
 			(name "HDMI_INT_N")
 			(class "Default")
 			(node
@@ -12850,7 +12834,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "89")
 			(name "HDMI_SCL")
 			(class "Default")
 			(node
@@ -12872,7 +12856,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "90")
 			(name "HDMI_SDA")
 			(class "Default")
 			(node
@@ -12894,7 +12878,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "91")
 			(name "HDMI_VSYNC")
 			(class "Default")
 			(node
@@ -12911,7 +12895,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "92")
 			(name "I2S_BCK")
 			(class "Default")
 			(node
@@ -12928,7 +12912,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "93")
 			(name "I2S_DIN")
 			(class "Default")
 			(node
@@ -12945,7 +12929,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "94")
 			(name "I2S_LRCK")
 			(class "Default")
 			(node
@@ -12958,6 +12942,28 @@
 				(ref "U3")
 				(pin "10")
 				(pinfunction "LRCLK_10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "95")
+			(name "PG_C2M")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "D01")
+				(pinfunction "PG_C2M_D01")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "EN_13")
 				(pintype "input")
 			)
 		)
@@ -13653,17 +13659,6 @@
 		)
 		(net
 			(code "130")
-			(name "unconnected-(J1B-PG_C2M-PadD01)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "D01")
-				(pinfunction "PG_C2M_D01")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "131")
 			(name "unconnected-(J1B-TCK-PadD29)")
 			(class "Default")
 			(node
@@ -13674,7 +13669,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "131")
 			(name "unconnected-(J1B-TMS-PadD33)")
 			(class "Default")
 			(node
@@ -13685,7 +13680,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "132")
 			(name "unconnected-(J1B-TRST_L-PadD34)")
 			(class "Default")
 			(node
@@ -13696,7 +13691,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "133")
 			(name "unconnected-(J1C-CLK1_M2C_N-PadG03)")
 			(class "Default")
 			(node
@@ -13707,7 +13702,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "134")
 			(name "unconnected-(J1C-CLK1_M2C_P-PadG02)")
 			(class "Default")
 			(node
@@ -13718,7 +13713,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "135")
 			(name "unconnected-(J1D-CLK0_M2C_N-PadH05)")
 			(class "Default")
 			(node
@@ -13729,7 +13724,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "136")
 			(name "unconnected-(J1D-CLK0_M2C_P-PadH04)")
 			(class "Default")
 			(node
@@ -13740,7 +13735,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "137")
 			(name "unconnected-(J1D-VREF_A_M2C-PadH01)")
 			(class "Default")
 			(node
@@ -13751,7 +13746,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "138")
 			(name "unconnected-(J4-CEC-Pad13)")
 			(class "Default")
 			(node
@@ -13762,7 +13757,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "139")
 			(name "unconnected-(J4-UTILITY-Pad14)")
 			(class "Default")
 			(node
@@ -13773,7 +13768,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "140")
 			(name "unconnected-(U2-PG-Pad4)")
 			(class "Default")
 			(node
@@ -13784,7 +13779,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "141")
 			(name "unconnected-(U4-NC-Pad4)")
 			(class "Default")
 			(node
@@ -13795,7 +13790,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "142")
 			(name "unconnected-(U7-~{FLT}-Pad3)")
 			(class "Default")
 			(node
@@ -13806,7 +13801,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "143")
 			(name "unconnected-(U9-NC-Pad12)")
 			(class "Default")
 			(node
@@ -13817,7 +13812,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "144")
 			(name "unconnected-(U9-SPK_L-Pad15)")
 			(class "Default")
 			(node
@@ -13828,7 +13823,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "145")
 			(name "unconnected-(U9-SPK_R-Pad16)")
 			(class "Default")
 			(node
@@ -13839,7 +13834,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "146")
 			(name "unconnected-(U9-XO-Pad25)")
 			(class "Default")
 			(node
@@ -13850,7 +13845,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "147")
 			(name "unconnected-(U12-NC-Pad12)")
 			(class "Default")
 			(node
@@ -13861,7 +13856,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "148")
 			(name "unconnected-(U12-SPK_L-Pad15)")
 			(class "Default")
 			(node
@@ -13872,7 +13867,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "149")
 			(name "unconnected-(U12-SPK_R-Pad16)")
 			(class "Default")
 			(node
@@ -13883,7 +13878,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "150")
 			(name "unconnected-(U12-XO-Pad25)")
 			(class "Default")
 			(node
