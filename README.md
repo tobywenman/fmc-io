@@ -17,7 +17,7 @@ FMC HPC socket and adds:
 |---|---|
 | ![top](docs/board_top.png) | ![bottom](docs/board_bottom.png) |
 
-*KiCad 3D renders (`kicad-cli pcb render`). The FMC connector, ADV7513 and stacked USB-A
+*KiCad 3D renders (`tools/render.py`), shown with a black solder mask. The FMC connector, ADV7513 and stacked USB-A
 have no 3D models in the KiCad library, so they appear as bare pads/outlines. The HDMI
 connector and the other ICs are modelled. Front panel = right-hand edge in the top view.*
 
@@ -49,8 +49,10 @@ python3 tools/postfix.py          # fix via annular rings / necked tracks left b
 FINISH_KEEPOUT="149.1,131.4,160.6,138.0" python3 tools/finish_route.py   # join what is left, stitch GND islands
 python3 tools/widen_power.py      # widen supply tracks the autorouter necked down, where clearance allows
 python3 tools/silk_art.py fmc_io.kicad_pcb fmc_io.kicad_pcb   # silkscreen art, name and date
+python3 tools/tidy_refs.py fmc_io.kicad_pcb fmc_io.kicad_pcb  # move part labels to clear spots (needs numpy)
 python3 tools/gen_fpga.py         # XDC + FPGA_PINOUT.md
 python3 tools/jlc_export.py       # jlcpcb/ (LCSC numbers from tools/lcsc.csv)
+python3 tools/render.py           # docs/board_*.png, shown with a black solder mask
 ```
 
 The board here also has hand edits between the autorouter and `finish_route.py`, because the router
@@ -117,7 +119,7 @@ checked as 0 issues.
 * ERC: no problems beyond footprint libraries missing from the KiCad setup it ran on.
 * Netlist cross-check (`tools/check_netlist.py`): every pin lands on the intended net in KiCad's own netlist.
 * PCB DRC (all severities): **0 errors, 0 unconnected items, 0 schematic-parity issues**. The remaining
-  warnings are cosmetic silkscreen overlaps and the mounting holes differing from KiCad's library copy.
+  warnings are the J5 outline reaching the board edge and eight footprints differing from KiCad's library copy.
 * Every one of the 626 connected pads is on the net `tools/design.py` gives it.
 * Bypass capacitors and bias/reference resistors measured from their pins (see Key design decisions).
 * Supply resistance along the copper: 5 V jumper to the far USB switch 9.5 mΩ, FMC 12 V to the
