@@ -34,5 +34,5 @@ USB3320C-EZK,QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm_ThermalVias,C132156,USB3320C-EZ
 10uH,L_1008_2520Metric,C191565,MLP2520S100MT0S1,ok,"TDK, 700 mA, 0.364 ohm max; replaces ECS-MPI2520R1-100-R (not stocked)"
 2.2uH 4A,L_Vishay_IHLP-1616,C2638697,0412CDMCCDS-2R2MC,ok,"Sumida, 3.4 A sat, 84 mohm max; replaces IHLP1616BZER2R2M11 (not stocked); its land pattern lies within the IHLP-1616 pads"
 ASE-12.000MHz,Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,C2650684,ASEMB-12.000MHZ-LC-T,ok,"MEMS, same pinout and land as ASE; +-50 ppm, 5 ps rms jitter (USB3320 needs +-500 ppm, 20-80% duty)"
-USB_A_x2,USB_A_Wuerth_61400826021_Horizontal_Stacked,C50285703,USB30-AF-010,ok,"CHIN-BAN; pin, row and shell-hole positions identical to Wurth 61400826021 (its rows are numbered the other way round, same copper); 16.1 mm tall; 0.5 A contacts"
+USB_A_x2,USB_A_Wuerth_61400826021_Horizontal_Stacked,C588408,0672983090,ok,"Molex 67298-3090; pin, row and shell-hole positions and front face as the Wurth 61400826021 footprint (its rows are numbered the other way round, same copper); 15.6 mm tall; 1.5 A contacts. Drop-in second source: Foxconn UB1112C-8FDE-4F, C2761534"
 GREEN,LED_0603_1608Metric,C12624,KT-0603G,ok,"3.1 V forward, about 0.9 mA from 5 V through 2.2k"

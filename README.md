@@ -143,16 +143,16 @@ checked as 0 issues.
 3. **Mechanical.** VITA 57.1 itself is paywalled. The outline, connector and front-hole
    positions come from public templates that agree with each other. The two holes near the
    connector differ by 0.3 mm between public sources (±31.19 used here). Check them against
-   a real FMC card or the AXKU3 standoffs. The stacked USB-A (about 16.1 mm tall) is taller
+   a real FMC card or the AXKU3 standoffs. The stacked USB-A (about 15.6 mm tall) is taller
    than a standard FMC bezel: fine on a bench, not in a chassis.
 4. **Silkscreen** has cosmetic overlaps (reference designators). Tidy them before
    ordering. They don't affect fabrication.
 5. **Parts.** Every BOM line has an LCSC number (`tools/lcsc.csv`, which also gives each choice's
    rating). Stock changes daily, so check it in JLC's BOM matcher before you pay. At the last check
-   the tightest were J1 (FMC connector, 54), U3 (ADV7513, 272), U4 (355), C41/C50 (475) and
-   J5 (230). Substitutes for parts LCSC doesn't stock: L2–L5 TDK MLP2520S100MT0S1, L1 Sumida
-   0412CDMCCDS-2R2MC, X1 Abracon ASEMB-12.000MHZ-LC-T (MEMS, same pinout), J5 CHIN-BAN USB30-AF-010
-   (same land pattern as the Würth 61400826021 the footprint is named after).
+   the tightest were J1 (FMC connector, 54), U3 (ADV7513, 272), U4 (355) and C41/C50 (475).
+   Substitutes for parts LCSC doesn't stock: L2–L5 TDK MLP2520S100MT0S1, L1 Sumida
+   0412CDMCCDS-2R2MC, X1 Abracon ASEMB-12.000MHZ-LC-T (MEMS, same pinout), J5 Molex 67298-3090
+   (same land pattern as the Würth 61400826021 the footprint is named after; Foxconn UB1112C-8FDE-4F, C2761534, also fits).
 6. **Build the pinout in Vivado** (`fpga/axku3_fmc_io.xdc`), and measure VADJ and 12 V on the AXKU3's FMC connector.
 
 ## License

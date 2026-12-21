@@ -14,7 +14,7 @@
 "J2","SPARE_IO_1V8","Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical","","1",""
 "J3","EXT_5V","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","","1",""
 "J4","HDMI_A","Connector_Video:HDMI_A_Molex_208658-1001_Horizontal","Molex 2086581001","1",""
-"J5","USB_A_x2","Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked","USB30-AF-010","1",""
+"J5","USB_A_x2","Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked","0672983090","1",""
 "L1","2.2uH 4A","Inductor_SMD:L_Vishay_IHLP-1616","0412CDMCCDS-2R2MC","1",""
 "L2,L3,L4,L5","10uH","Inductor_SMD:L_1008_2520Metric","MLP2520S100MT0S1","4",""
 "R1,R2","4.7k","Resistor_SMD:R_0603_1608Metric","","2","DNP"

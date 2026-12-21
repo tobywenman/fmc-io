@@ -331,7 +331,7 @@ def usb_sheet():
           S, (x0 + 60, 210))
     P("J", "Connector:USB_A_Stacked", "USB_A_x2", "Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked",
       {"1": "VBUS0", "2": "USB0_DM", "3": "USB0_DP", "4": "GND", "5": "VBUS1", "6": "USB1_DM", "7": "USB1_DP",
-       "8": "GND", "SH": "GND"}, S, (500, 80), fields={"MPN": "USB30-AF-010"})  # CHIN-BAN; same land pattern as Wurth 61400826021
+       "8": "GND", "SH": "GND"}, S, (500, 80), fields={"MPN": "0672983090"})  # Molex 67298-3090; same land pattern as Wurth 61400826021
 
 
 def build():

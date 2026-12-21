@@ -6505,7 +6505,7 @@
 			(footprint "Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked")
 			(fields
 				(field
-					(name "MPN") "USB30-AF-010")
+					(name "MPN") "0672983090")
 				(field
 					(name "Footprint") "Connector_USB:USB_A_Wuerth_61400826021_Horizontal_Stacked")
 				(field
@@ -6522,7 +6522,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "USB30-AF-010")
+				(value "0672983090")
 			)
 			(property
 				(name "Sheetname")
